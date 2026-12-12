@@ -4,8 +4,9 @@
 // 就是一份实时更新的「yesplaymusic-plugin 话题插件」汇总页。
 //
 // 数据来源（按优先级）：
-//   ① 策展清单 —— GitHub Pages 上的 plugins.json（手动维护，主来源，名字/简介优先）；
-//   ② 实时发现 —— GitHub Search API 的 topic:yesplaymusic-plugin（补充策展外的插件）；
+//   ① 策展清单 —— GitHub Pages 上的 plugins.json（由 yesplaymusic-plugins 的 build.js 生成，
+//      已合并策展 + 话题，并解析好每个仓库的 logo）；名字/简介/官方标记以它为准；
+//   ② 实时发现 —— GitHub Search API 的 topic:yesplaymusic-plugin（①不可用时兜底）；
 //   ③ 缓存 —— 上次成功拉取的列表（①②都失败时使用，哪怕已过期）。
 // 不内置任何固定列表；缓存存于 host.storage，进入汇总页时按 TTL 刷新。
 //
@@ -13,11 +14,14 @@
 
 const GITHUB = "https://api.github.com";
 const TOPIC = "yesplaymusic-plugin";
-// 策展清单（GitHub Pages 上的 plugins.json）地址，固化在插件里，无需用户配置
+// 数据后端（GitHub Pages）上的策展清单地址，固化在插件里，无需用户配置
 const SERVER = "https://cyqmq.github.io/yesplaymusic-plugins";
 const CACHE_KEY = "plugins";
 const CACHE_TTL = 5 * 60 * 1000; // 5 分钟，兼顾「实时」和 GitHub 匿名接口的限流
 const PAGE_SIZE = 50;
+const TIMEOUT = 15000;
+// 播放器本体，不是插件，需排除
+const EXCLUDE = new Set(["qier222/YesPlayMusic"]);
 
 // 中文显示名与简介（覆盖 GitHub 原始英文描述，展示更统一）
 const KNOWN = {
@@ -25,6 +29,7 @@ const KNOWN = {
   "qier222/ypm-plugin-jellyfin": { name: "Jellyfin", desc: "官方插件，连接自建的 Jellyfin 媒体服务器，播放私人音乐库。" },
   "qier222/ypm-plugin-emby": { name: "Emby", desc: "官方插件，连接自建的 Emby 媒体服务器，播放私人音乐库。" },
   "qier222/ypm-plugin-plex": { name: "Plex", desc: "官方插件，连接自建的 Plex 媒体服务器，播放私人音乐库。" },
+  "qier222/ypm-plugin-lastfm": { name: "Last.fm", desc: "官方插件，用自己的 API key 把听歌记录上报到 Last.fm。" },
   "cyqmq/ypm-plugin-bodian": { name: "波点音乐", desc: "波点音乐 (Bodian Music) 音源插件：曲库、歌单与播放。" },
   "cyqmq/ypm-steam-status": { name: "Steam 状态", desc: "把正在听的歌实时同步到 Steam 好友状态（内置桥接程序 + 扫码登录）。" },
   "cyqmq/ypm-plugin-pluginstore": { name: "插件汇总", desc: "内嵌音源插件汇总页：展示 yesplaymusic-plugin 话题插件，右键复制安装链接 / 打开仓库 / 查看详情。" },
@@ -34,26 +39,9 @@ const KNOWN = {
 };
 
 // ---------------------------------------------------------------------------
-// 数据层
+// ① 主来源：GitHub Pages 生成的 plugins.json
 // ---------------------------------------------------------------------------
-function normalizeRepo(repo) {
-  const full = repo.full_name;
-  const k = KNOWN[full] || {};
-  return {
-    id: full,
-    name: k.name || repo.name || full,
-    desc: k.desc || repo.description || "",
-    stars: repo.stargazers_count ?? 0,
-    author: (repo.owner && repo.owner.login) || full.split("/")[0],
-    avatar: (repo.owner && repo.owner.avatar_url) || "",
-    license: (repo.license && repo.license.spdx_id) || "",
-    updated: repo.updated_at || "",
-    url: repo.html_url || `https://github.com/${full}`,
-    official: ((repo.owner && repo.owner.login) || full.split("/")[0]) === "qier222"
-  };
-}
-
-// 策展条目（来自 GitHub Pages 的 plugins.json）
+// 策展条目（后端已解析好 logo），名字/简介以 KNOWN 与策展为准
 function normalizeCurated(c) {
   const repo = c.repo;
   const k = KNOWN[repo] || {};
@@ -64,6 +52,7 @@ function normalizeCurated(c) {
     desc: k.desc || c.desc || "",
     stars: c.stars ?? 0,
     author,
+    logo: c.logo || c.icon || "",
     avatar: c.avatar || "",
     license: c.license || "",
     updated: c.updated || "",
@@ -72,40 +61,59 @@ function normalizeCurated(c) {
   };
 }
 
-// ① 主来源：GitHub Pages 上的策展清单
 async function fetchCurated() {
-  const server = SERVER;
-  const r = await fetch(`${server}/plugins.json`, {
-    signal: AbortSignal.timeout(15000),
+  const r = await fetch(`${SERVER}/plugins.json`, {
+    signal: AbortSignal.timeout(TIMEOUT),
     headers: { Accept: "application/json" }
   });
-  if (!r.ok) throw new Error(`策展清单 ${r.status}`);
+  if (!r.ok) throw new Error(`数据后端 ${r.status}`);
   const data = await r.json();
-  const list = data.curated || [];
-  if (!Array.isArray(list)) throw new Error("策展清单格式不对");
-  return list.map(normalizeCurated);
+  // 新格式（build.js 生成）用 plugins；旧格式（手写策展）用 curated
+  const raw = Array.isArray(data.plugins) ? data.plugins : (data.curated || []);
+  if (!Array.isArray(raw)) throw new Error("数据后端格式不对");
+  return raw.filter((c) => c && c.repo && !EXCLUDE.has(c.repo)).map(normalizeCurated);
 }
 
-// ② 实时来源：GitHub Search API 的话题仓库
+// ---------------------------------------------------------------------------
+// ② 兜底来源：GitHub Search API 的话题仓库
+// ---------------------------------------------------------------------------
+function normalizeRepo(repo) {
+  const full = repo.full_name;
+  const k = KNOWN[full] || {};
+  return {
+    id: full,
+    name: k.name || repo.name || full,
+    desc: k.desc || repo.description || "",
+    stars: repo.stargazers_count ?? 0,
+    author: (repo.owner && repo.owner.login) || full.split("/")[0],
+    logo: "",
+    avatar: (repo.owner && repo.owner.avatar_url) || "",
+    license: (repo.license && repo.license.spdx_id) || "",
+    updated: repo.updated_at || "",
+    url: repo.html_url || `https://github.com/${full}`,
+    official: ((repo.owner && repo.owner.login) || full.split("/")[0]) === "qier222"
+  };
+}
+
 async function fetchTopic() {
   const url = `${GITHUB}/search/repositories?q=topic:${TOPIC}&sort=stars&order=desc&per_page=100`;
   const r = await fetch(url, {
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(TIMEOUT),
     headers: { Accept: "application/vnd.github+json", "User-Agent": "yesplaymusic-plugin" }
   });
   if (!r.ok) throw new Error(`GitHub API ${r.status}`);
   const data = await r.json();
-  return (data.items || []).map(normalizeRepo);
+  return (data.items || []).filter((t) => !EXCLUDE.has(t.full_name)).map(normalizeRepo);
 }
 
-// 策展清单优先（名字/简介/官方标记），实时数据补充星标、许可、更新时间
+// 策展清单优先（名字/简介/官方标记/logo），实时数据补充星标、许可、更新时间
 function mergeList(curated, topic) {
   const map = new Map();
   for (const c of curated) map.set(c.id, c);
   for (const t of topic) {
     const cur = map.get(t.id);
     if (cur) {
-      if (!cur.avatar) cur.avatar = t.avatar;
+      if (!cur.logo && !cur.avatar) cur.avatar = t.avatar;
       cur.stars = t.stars;
       cur.license = cur.license || t.license;
       cur.updated = t.updated || cur.updated;
@@ -120,7 +128,7 @@ async function getPlugins() {
   const cached = host.storage.get(CACHE_KEY);
   if (cached && Date.now() - (cached.fetchedAt || 0) < CACHE_TTL) return cached.list;
 
-  // ① 先取 GitHub Pages 策展清单，② 再取 GitHub Search API 话题，合并（策展优先）
+  // ① 先取 GitHub Pages 数据后端，② 再取 GitHub Search API，合并（策展优先）
   let curated = [];
   let topic = [];
   let anyOk = false;
@@ -128,7 +136,7 @@ async function getPlugins() {
     curated = await fetchCurated();
     anyOk = true;
   } catch {
-    // GitHub Pages 不可用：忽略，走②
+    // 数据后端不可用：忽略，走②
   }
   try {
     topic = await fetchTopic();
@@ -158,14 +166,15 @@ async function getPlugins() {
 // 展示层：把仓库映射成 Track 行，让右键菜单（trackMenu）可用
 // ---------------------------------------------------------------------------
 function toTrack(p) {
+  const image = p.logo || p.avatar;
   return {
     id: p.id,
     name: p.name,
-    artists: p.avatar
-      ? [{ id: p.author, name: p.author, imageUrl: p.avatar }]
+    artists: image
+      ? [{ id: p.author, name: p.author, imageUrl: image }]
       : [{ id: p.author, name: p.author }],
-    album: p.avatar
-      ? { id: `album-${p.id}`, name: p.id.split("/")[1] || p.name, imageUrl: p.avatar }
+    album: image
+      ? { id: `album-${p.id}`, name: p.id.split("/")[1] || p.name, imageUrl: image }
       : { id: `album-${p.id}`, name: p.id.split("/")[1] || p.name },
     url: p.url
   };
