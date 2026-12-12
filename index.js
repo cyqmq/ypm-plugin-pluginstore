@@ -6,9 +6,13 @@
 // 数据来源（按优先级）：
 //   ① 策展清单 —— GitHub Pages 上的 plugins.json（由 yesplaymusic-plugins 的 build.js 生成，
 //      已合并策展 + 话题，并解析好每个仓库的 logo）；名字/简介/官方标记以它为准；
-//   ② 实时发现 —— GitHub Search API 的 topic:yesplaymusic-plugin（①不可用时兜底）；
-//   ③ 缓存 —— 上次成功拉取的列表（①②都失败时使用，哪怕已过期）。
+//   ② 同源兜底 —— 同一份 plugins.json 的 raw.githubusercontent.com 地址（①的域名不可达时用）；
+//   ③ 实时发现 —— GitHub Search API 的 topic:yesplaymusic-plugin（①②都不可用时兜底，
+//      此时本地再探测一次 logo，避免整页只有作者头像）；
+//   ④ 缓存 —— 上次成功拉取的列表（①②③都失败时使用，哪怕已过期）。
 // 不内置任何固定列表；缓存存于 host.storage，进入汇总页时按 TTL 刷新。
+// 注意：缓存 key 带结构版本号（CACHE_VER）。插件「更新」只替换文件、不清 storage，
+// 若不版本化，旧缓存（如无 logo 的列表）会在 TTL 内命中，导致更新后页面不刷新。
 //
 // 条目不是歌曲：stream 会抛 unavailable，所以双击播放不了；主要交互是右键菜单。
 
@@ -16,7 +20,14 @@ const GITHUB = "https://api.github.com";
 const TOPIC = "yesplaymusic-plugin";
 // 数据后端（GitHub Pages）上的策展清单地址，固化在插件里，无需用户配置
 const SERVER = "https://cyqmq.github.io/yesplaymusic-plugins";
+// 数据后端不可达时的同源兜底：yesplaymusic-plugins 仓库提交的同一份 plugins.json
+const SERVER_RAW = "https://raw.githubusercontent.com/cyqmq/yesplaymusic-plugins/HEAD/plugins.json";
 const CACHE_KEY = "plugins";
+// 缓存结构版本：改动存储结构/字段（如新增 logo 解析）时 +1。
+// 插件「更新」只替换文件、不清 host.storage，旧缓存会命中导致页面不刷新；
+// 版本号变更是让旧缓存失效、更新后自动重新拉取的唯一可靠手段。
+const CACHE_VER = 2;
+const cacheKey = `${CACHE_KEY}_${CACHE_VER}`;
 const CACHE_TTL = 5 * 60 * 1000; // 5 分钟，兼顾「实时」和 GitHub 匿名接口的限流
 const PAGE_SIZE = 50;
 const TIMEOUT = 15000;
@@ -62,16 +73,26 @@ function normalizeCurated(c) {
 }
 
 async function fetchCurated() {
-  const r = await fetch(`${SERVER}/plugins.json`, {
-    signal: AbortSignal.timeout(TIMEOUT),
-    headers: { Accept: "application/json" }
-  });
-  if (!r.ok) throw new Error(`数据后端 ${r.status}`);
-  const data = await r.json();
-  // 新格式（build.js 生成）用 plugins；旧格式（手写策展）用 curated
-  const raw = Array.isArray(data.plugins) ? data.plugins : (data.curated || []);
-  if (!Array.isArray(raw)) throw new Error("数据后端格式不对");
-  return raw.filter((c) => c && c.repo && !EXCLUDE.has(c.repo)).map(normalizeCurated);
+  // Pages 是主地址；部分网络环境下 Pages 域名不可达，退回仓库里的同一份数据
+  const urls = [`${SERVER}/plugins.json`, SERVER_RAW];
+  let lastErr = null;
+  for (const url of urls) {
+    try {
+      const r = await fetch(url, {
+        signal: AbortSignal.timeout(TIMEOUT),
+        headers: { Accept: "application/json" }
+      });
+      if (!r.ok) throw new Error(`数据后端 ${url} 返回 ${r.status}`);
+      const data = await r.json();
+      // 新格式（build.js 生成）用 plugins；旧格式（手写策展）用 curated
+      const raw = Array.isArray(data.plugins) ? data.plugins : (data.curated || []);
+      if (!Array.isArray(raw)) throw new Error("数据后端格式不对");
+      return raw.filter((c) => c && c.repo && !EXCLUDE.has(c.repo)).map(normalizeCurated);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error("数据后端不可用");
 }
 
 // ---------------------------------------------------------------------------
@@ -124,8 +145,45 @@ function mergeList(curated, topic) {
   return [...map.values()];
 }
 
+// ---------------------------------------------------------------------------
+// logo 兜底：后端/API 都没给出 logo 时（典型是 Pages 与仓库数据都不可达，
+// 只剩 GitHub Search API），本地探测一次 icon，避免整页全是作者头像。
+// 不会覆盖后端已经解析好的 logo。
+// ---------------------------------------------------------------------------
+const ICON_FILES = ["icon.png", "icon.jpg"];
+const probeCache = new Map();
+
+async function probeIcon(repo) {
+  if (probeCache.has(repo)) return probeCache.get(repo);
+  let logo = "";
+  for (const file of ICON_FILES) {
+    const url = `https://raw.githubusercontent.com/${repo}/HEAD/${file}`;
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT) });
+      if (r.ok) {
+        logo = url;
+        break;
+      }
+    } catch {
+      // 该候选不存在：试下一个
+    }
+  }
+  probeCache.set(repo, logo);
+  return logo;
+}
+
+async function fillMissingLogos(list) {
+  const missing = list.filter((p) => !p.logo && p.id);
+  // 控制耗时与请求量：只给前 40 个补
+  await Promise.all(
+    missing.slice(0, 40).map(async (p) => {
+      p.logo = await probeIcon(p.id);
+    })
+  );
+}
+
 async function getPlugins() {
-  const cached = host.storage.get(CACHE_KEY);
+  const cached = host.storage.get(cacheKey);
   if (cached && Date.now() - (cached.fetchedAt || 0) < CACHE_TTL) return cached.list;
 
   // ① 先取 GitHub Pages 数据后端，② 再取 GitHub Search API，合并（策展优先）
@@ -148,8 +206,9 @@ async function getPlugins() {
   if (anyOk) {
     const list = mergeList(curated, topic);
     if (list.length) {
+      await fillMissingLogos(list);
       try {
-        host.storage.set(CACHE_KEY, { fetchedAt: Date.now(), list });
+        host.storage.set(cacheKey, { fetchedAt: Date.now(), list });
       } catch {
         // 缓存失败不影响本次展示
       }
