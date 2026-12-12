@@ -36,12 +36,13 @@ github.com/cyqmq/ypm-plugin-pluginstore
 ## 数据来源（按优先级）
 
 1. **策展清单（主来源）**：GitHub Pages 的 [`plugins.json`](https://github.com/cyqmq/yesplaymusic-plugins/blob/main/plugins.json)
-   里的 `curated` —— 手动维护，用来补录**没打话题标签**的插件，名字/简介/官方标记以此为准。
-2. **实时发现（补充）**：GitHub Search API（`topic:yesplaymusic-plugin`），自动发现策展清单之外的插件，
-   并补上星标、许可与更新时间。
+   —— 由后端仓库的 `build.js` 生成：合并 `curated.json`（手动策展，补录**没打话题标签**的插件）
+   与 GitHub 话题 `topic:yesplaymusic-plugin`，并**解析好每个仓库的 logo**（icon.png → icon.jpg → icon.webp）。
+   名字/简介/官方标记/logo 以此为准。
+2. **实时发现（兜底）**：GitHub Search API（`topic:yesplaymusic-plugin`），①不可用时使用。
 3. **缓存（兜底）**：上次成功拉取的列表（①②都不可用时使用，哪怕已过期）。
 
-三者合并后去重，**不内置任何固定列表**；缓存存于插件数据目录，5 分钟有效期（兼顾 GitHub 匿名接口的限流）。
+合并后去重，**不内置任何固定列表，也不在插件里解析 logo**（logo 由后端解析）；缓存存于插件数据目录，5 分钟有效期。
 
 ### 后端地址
 
