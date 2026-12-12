@@ -18,6 +18,8 @@
 
 const GITHUB = "https://api.github.com";
 const TOPIC = "yesplaymusic-plugin";
+// 匿名评论/评分后端（Cloudflare Worker），与汇总网页共用同一 API
+const COMMENTS_API = "https://yesplaymusic.myeeee.de5.net";
 // 数据后端（GitHub Pages）上的策展清单地址，固化在插件里，无需用户配置
 const SERVER = "https://cyqmq.github.io/yesplaymusic-plugins";
 // 数据后端不可达时的同源兜底：yesplaymusic-plugins 仓库提交的同一份 plugins.json
@@ -264,6 +266,83 @@ function detailMessage(p) {
 }
 
 // ---------------------------------------------------------------------------
+// 原生评论区：导出 comments / postComment / likeComment 后，
+// 应用会在 Now Playing 顶部出现「评论」标签（NpTab.comments），
+// 评论走平台原生 UI（热门/最新、乐观点赞、输入层）。
+// 这里把 YesPlayMusic 的 Comment 结构与后端的评论结构互转。
+// ---------------------------------------------------------------------------
+function toComment(c) {
+  return {
+    id: c.id,
+    text: c.text,
+    user: { id: "anon", name: c.author || "匿名用户" },
+    time: c.createdAt,
+    likes: c.likes || 0,
+    liked: !!c.liked
+  };
+}
+
+async function fetchComments(pluginId) {
+  const r = await fetch(
+    `${COMMENTS_API}/api/comments?plugin_id=${encodeURIComponent(pluginId)}`,
+    { signal: AbortSignal.timeout(TIMEOUT) }
+  );
+  if (!r.ok) throw new Error(`评论后端 ${r.status}`);
+  const d = await r.json();
+  return Array.isArray(d.comments) ? d.comments : [];
+}
+
+const COMMENT_PAGE = 20;
+
+// sort: 'hot' | 'new'；offset = 已加载条数；more 决定是否还有下一页
+export async function comments({ id, sort, offset = 0 }) {
+  try {
+    const all = await fetchComments(id);
+    all.sort((a, b) => {
+      if (sort === "hot") return (b.likes || 0) - (a.likes || 0) || b.createdAt - a.createdAt;
+      return b.createdAt - a.createdAt;
+    });
+    const from = Number(offset) || 0;
+    const slice = all.slice(from, from + COMMENT_PAGE);
+    return { comments: slice.map(toComment), total: all.length, more: from + COMMENT_PAGE < all.length };
+  } catch {
+    return { comments: [], total: 0, more: false };
+  }
+}
+
+export async function postComment({ id, text }) {
+  try {
+    const r = await fetch(`${COMMENTS_API}/api/comments`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ pluginId: id, text: String(text || "").trim(), author: "" }),
+      signal: AbortSignal.timeout(TIMEOUT)
+    });
+    const j = await r.json();
+    if (!r.ok || !j.comment) return null;
+    return toComment(j.comment);
+  } catch {
+    return null;
+  }
+}
+
+// on=true 赞，false 取消（应用内部做乐观更新，这里失败会让它回滚）
+export async function likeComment({ commentId, on }) {
+  try {
+    const r = await fetch(`${COMMENTS_API}/api/comment-like`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ commentId, on: !!on }),
+      signal: AbortSignal.timeout(TIMEOUT)
+    });
+    const j = await r.json();
+    return { ok: r.ok, likes: j.likes ?? 0, liked: !!j.liked };
+  } catch {
+    return { ok: false, likes: 0, liked: false };
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 导出的操作
 // ---------------------------------------------------------------------------
 export async function home() {
@@ -319,7 +398,13 @@ export async function trackMenu() {
     items: [
       { id: "copy", title: "复制安装链接" },
       { id: "open", title: "打开 GitHub 仓库" },
-      { id: "detail", title: "查看详情" }
+      { id: "detail", title: "查看详情" },
+      { id: "rate5", title: "⭐ 评 5 星（最好）" },
+      { id: "rate4", title: "⭐ 评 4 星" },
+      { id: "rate3", title: "⭐ 评 3 星" },
+      { id: "rate2", title: "⭐ 评 2 星" },
+      { id: "rate1", title: "⭐ 评 1 星（最差）" },
+      { id: "comments", title: "💬 查看评论" }
     ],
     hide: ["play", "next", "queue", "like", "addToPlaylist", "album", "artist", "similar", "dislike", "remove"]
   };
@@ -346,6 +431,38 @@ export async function menuAction({ id, track }) {
     p.updated = full.updated;
   }
 
+    if (id.startsWith("rate")) {
+    const score = Number(id.slice(4));
+    try {
+      const r = await fetch(`${COMMENTS_API}/api/rate`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ pluginId: p.id, score }),
+        signal: AbortSignal.timeout(TIMEOUT)
+      });
+      const j = await r.json();
+      if (!r.ok) return { toast: `评分失败：${j.error || r.status}` };
+      return { toast: `已评 ${score} 星（平均 ${j.avg}，${j.count} 人评分）` };
+    } catch (e) {
+      return { toast: `评分失败：${e.message || "网络错误"}` };
+    }
+  }
+  if (id === "comments") {
+    try {
+      const all = await fetchComments(p.id);
+      const top = all.slice(0, 15);
+      const msg = top.length
+        ? `共 ${all.length} 条评论\n\n` +
+          top
+            .map((c, i) => `${i + 1}. ${c.author || "匿名用户"}（${c.likes || 0} 👍）\n${c.text}`)
+            .join("\n\n")
+        : "还没有评论。可以在汇总网页上给这个插件留言。";
+      await host.ui.dialog({ title: `${p.name} 的评论`, message: msg, confirmText: "知道了" });
+      return {};
+    } catch (e) {
+      return { toast: `获取评论失败：${e.message || "网络错误"}` };
+    }
+  }
   if (id === "copy") {
     return { copy: `github.com/${p.id}`, toast: `已复制：github.com/${p.id}` };
   }
