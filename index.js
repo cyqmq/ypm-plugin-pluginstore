@@ -3,11 +3,11 @@
 // 这个插件在 YesPlayMusic 的「音乐来源」里占一个位置。选中它进入的首页，
 // 就是一份实时更新的「yesplaymusic-plugin 话题插件」汇总页。
 //
-// 数据来源（三份，按优先级）：
-//   1. 策展清单 —— GitHub Pages 上的 plugins.json（手动维护，用来补录「未打话题标签」的插件）；
-//   2. 实时发现 —— GitHub Search API 的 topic:yesplaymusic-plugin；
-//   3. 保底 —— 插件内嵌列表，上面两个都不可用（限流/断网）且没有缓存时使用。
-// 策展清单与缓存都在 host.storage 里，进入汇总页时按 TTL 刷新。
+// 数据来源（按优先级）：
+//   ① 策展清单 —— GitHub Pages 上的 plugins.json（手动维护，主来源，名字/简介优先）；
+//   ② 实时发现 —— GitHub Search API 的 topic:yesplaymusic-plugin（补充策展外的插件）；
+//   ③ 缓存 —— 上次成功拉取的列表（①②都失败时使用，哪怕已过期）。
+// 不内置任何固定列表；缓存存于 host.storage，进入汇总页时按 TTL 刷新。
 //
 // 条目不是歌曲：stream 会抛 unavailable，所以双击播放不了；主要交互是右键菜单。
 
@@ -18,22 +18,6 @@ const SERVER = "https://cyqmq.github.io/yesplaymusic-plugins";
 const CACHE_KEY = "plugins";
 const CACHE_TTL = 5 * 60 * 1000; // 5 分钟，兼顾「实时」和 GitHub 匿名接口的限流
 const PAGE_SIZE = 50;
-
-// ---------------------------------------------------------------------------
-// 保底来源（GitHub API 与 GitHub Pages 都不可用时使用）
-// [仓库全名, 显示名, 简介]
-// ---------------------------------------------------------------------------
-const FALLBACK = [
-  ["qier222/ypm-plugin-subsonic", "Subsonic / Navidrome", "官方插件，连接 Subsonic / Navidrome 等兼容的自建音乐服务器。"],
-  ["qier222/ypm-plugin-jellyfin", "Jellyfin", "官方插件，连接自建的 Jellyfin 媒体服务器。"],
-  ["qier222/ypm-plugin-emby", "Emby", "官方插件，连接自建的 Emby 媒体服务器。"],
-  ["qier222/ypm-plugin-plex", "Plex", "官方插件，连接自建的 Plex 媒体服务器。"],
-  ["cyqmq/ypm-plugin-bodian", "波点音乐", "波点音乐 (Bodian Music) 音源插件。"],
-  ["cyqmq/ypm-steam-status", "Steam 状态", "把正在听的歌实时同步到 Steam 好友状态（内置桥接程序 + 扫码登录）。"],
-  ["cyqmq/ypm-plugin-pluginstore", "插件汇总", "内嵌音源插件汇总页：展示 yesplaymusic-plugin 话题插件。"],
-  ["aliuxq/ypm-plugin-netease", "网易云音乐", "扫码登录网易云，浏览歌单、每日推荐与排行榜。"],
-  ["lymzzyh/ypm-plugin-netease", "网易云音乐", "网易云音乐源：扫码登录，支持我的云盘、四档音质与多语言界面。"]
-];
 
 // 中文显示名与简介（覆盖 GitHub 原始英文描述，展示更统一）
 const KNOWN = {
@@ -88,21 +72,7 @@ function normalizeCurated(c) {
   };
 }
 
-function fallbackList() {
-  return FALLBACK.map((row) => ({
-    id: row[0],
-    name: row[1],
-    desc: row[2],
-    stars: 0,
-    author: row[0].split("/")[0],
-    avatar: "",
-    license: "",
-    updated: "",
-    url: `https://github.com/${row[0]}`,
-    official: row[0].split("/")[0] === "qier222"
-  }));
-}
-
+// ① 主来源：GitHub Pages 上的策展清单
 async function fetchCurated() {
   const server = SERVER;
   const r = await fetch(`${server}/plugins.json`, {
@@ -116,6 +86,7 @@ async function fetchCurated() {
   return list.map(normalizeCurated);
 }
 
+// ② 实时来源：GitHub Search API 的话题仓库
 async function fetchTopic() {
   const url = `${GITHUB}/search/repositories?q=topic:${TOPIC}&sort=stars&order=desc&per_page=100`;
   const r = await fetch(url, {
@@ -148,22 +119,39 @@ function mergeList(curated, topic) {
 async function getPlugins() {
   const cached = host.storage.get(CACHE_KEY);
   if (cached && Date.now() - (cached.fetchedAt || 0) < CACHE_TTL) return cached.list;
-  let list;
+
+  // ① 先取 GitHub Pages 策展清单，② 再取 GitHub Search API 话题，合并（策展优先）
+  let curated = [];
+  let topic = [];
+  let anyOk = false;
   try {
-    const [curated, topic] = await Promise.allSettled([fetchCurated(), fetchTopic()]);
-    const merged = mergeList(curated.status === "fulfilled" ? curated.value : [], topic.status === "fulfilled" ? topic.value : []);
-    if (!merged.length) throw new Error("策展清单与 GitHub API 都为空");
-    list = merged;
-  } catch (e) {
-    if (cached && cached.list) return cached.list;
-    return fallbackList();
-  }
-  try {
-    host.storage.set(CACHE_KEY, { fetchedAt: Date.now(), list });
+    curated = await fetchCurated();
+    anyOk = true;
   } catch {
-    // 缓存失败不影响本次展示
+    // GitHub Pages 不可用：忽略，走②
   }
-  return list;
+  try {
+    topic = await fetchTopic();
+    anyOk = true;
+  } catch {
+    // GitHub API 不可用：忽略，走③
+  }
+
+  if (anyOk) {
+    const list = mergeList(curated, topic);
+    if (list.length) {
+      try {
+        host.storage.set(CACHE_KEY, { fetchedAt: Date.now(), list });
+      } catch {
+        // 缓存失败不影响本次展示
+      }
+      return list;
+    }
+  }
+
+  // ③ 网络源都失败或结果为空：回落到上次成功拉取的缓存，哪怕已过期
+  if (cached && cached.list) return cached.list;
+  return [];
 }
 
 // ---------------------------------------------------------------------------
