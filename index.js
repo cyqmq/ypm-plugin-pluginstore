@@ -13,7 +13,8 @@
 
 const GITHUB = "https://api.github.com";
 const TOPIC = "yesplaymusic-plugin";
-const DEFAULT_SERVER = "https://cyqmq.github.io/yesplaymusic-plugins";
+// 策展清单（GitHub Pages 上的 plugins.json）地址，固化在插件里，无需用户配置
+const SERVER = "https://cyqmq.github.io/yesplaymusic-plugins";
 const CACHE_KEY = "plugins";
 const CACHE_TTL = 5 * 60 * 1000; // 5 分钟，兼顾「实时」和 GitHub 匿名接口的限流
 const PAGE_SIZE = 50;
@@ -51,11 +52,6 @@ const KNOWN = {
 // ---------------------------------------------------------------------------
 // 数据层
 // ---------------------------------------------------------------------------
-function serverBase() {
-  const raw = (host.setting("server") || "").trim().replace(/\/+$/, "");
-  return raw || DEFAULT_SERVER;
-}
-
 function normalizeRepo(repo) {
   const full = repo.full_name;
   const k = KNOWN[full] || {};
@@ -108,7 +104,7 @@ function fallbackList() {
 }
 
 async function fetchCurated() {
-  const server = serverBase();
+  const server = SERVER;
   const r = await fetch(`${server}/plugins.json`, {
     signal: AbortSignal.timeout(15000),
     headers: { Accept: "application/json" }
@@ -163,7 +159,7 @@ async function getPlugins() {
     return fallbackList();
   }
   try {
-    host.storage.set(CACHE_KEY, { fetchedAt: Date.now(), server: serverBase(), list });
+    host.storage.set(CACHE_KEY, { fetchedAt: Date.now(), list });
   } catch {
     // 缓存失败不影响本次展示
   }
