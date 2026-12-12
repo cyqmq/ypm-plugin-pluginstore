@@ -33,16 +33,15 @@ github.com/cyqmq/ypm-plugin-pluginstore
 
 装好后在设置 → 插件 →「音乐来源」里选中「插件汇总」，即可进入汇总页。
 
-## 数据来源
+## 数据来源（按优先级）
 
-1. **策展清单**：GitHub Pages 的 [`plugins.json`](https://github.com/cyqmq/yesplaymusic-plugins/blob/main/plugins.json)
-   里的 `curated` —— 手动维护，用来补录**没打话题标签**的插件，也可覆盖名字/简介/官方标记。
-2. **实时发现**：GitHub Search API（`topic:yesplaymusic-plugin`），进入汇总页时实时拉取。
-3. **保底**：插件内嵌一份已知插件列表。当 GitHub Pages 与 GitHub API 都不可用（限流、断网）
-   且无缓存时使用，保证页面始终有内容。
+1. **策展清单（主来源）**：GitHub Pages 的 [`plugins.json`](https://github.com/cyqmq/yesplaymusic-plugins/blob/main/plugins.json)
+   里的 `curated` —— 手动维护，用来补录**没打话题标签**的插件，名字/简介/官方标记以此为准。
+2. **实时发现（补充）**：GitHub Search API（`topic:yesplaymusic-plugin`），自动发现策展清单之外的插件，
+   并补上星标、许可与更新时间。
+3. **缓存（兜底）**：上次成功拉取的列表（①②都不可用时使用，哪怕已过期）。
 
-清单与缓存存于插件数据目录，5 分钟有效期（兼顾 GitHub 匿名接口的限流）。三者合并后去重，
-策展清单的名字/简介优先，实时数据补充星标、许可与更新时间。
+三者合并后去重，**不内置任何固定列表**；缓存存于插件数据目录，5 分钟有效期（兼顾 GitHub 匿名接口的限流）。
 
 ### 后端地址
 
