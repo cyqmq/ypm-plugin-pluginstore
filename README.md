@@ -44,10 +44,10 @@ github.com/cyqmq/ypm-plugin-pluginstore
 清单与缓存存于插件数据目录，5 分钟有效期（兼顾 GitHub 匿名接口的限流）。三者合并后去重，
 策展清单的名字/简介优先，实时数据补充星标、许可与更新时间。
 
-### 后端地址设置
+### 后端地址
 
-插件设置里的**汇总页后端地址**默认指向 `https://cyqmq.github.io/yesplaymusic-plugins`；
-如你改用了其他 Pages 地址，在设置里填一下即可（清单里用 `{setting:server}` 声明了该域名）。
+插件固定使用 `https://cyqmq.github.io/yesplaymusic-plugins` 拉取策展清单，**无需任何设置**；
+如需换地址，改 `index.js` 顶部的 `SERVER` 常量即可。
 
 > 权限（见 `plugin.json`）：只访问 `api.github.com`、`github.com`、`*.githubusercontent.com` 与
 > `cyqmq.github.io`，用于拉取话题列表、策展清单与加载仓库图标/作者头像。
