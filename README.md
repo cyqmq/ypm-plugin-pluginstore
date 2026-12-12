@@ -1,1 +1,52 @@
-IyBjeXFtcS5wbHVnaW5zdG9yZSDigJQgWWVzUGxheU11c2ljIOWGheW1jOmfs+a6kOaPkuS7tuaxh+aAu+mhtQoK5LiA5LiqIFllc1BsYXlNdXNpYyDmj5Lku7bvvIzlhoXpg6jlhoXltYzkuIDku70qKumfs+a6kOaPkuS7tuaxh+aAu+mhtSoq77ya5bGV56S65omA5pyJ5omT5LqGCltgeWVzcGxheW11c2ljLXBsdWdpbmBdKGh0dHBzOi8vZ2l0aHViLmNvbS90b3BpY3MveWVzcGxheW11c2ljLXBsdWdpbikg6K+d6aKY55qE5o+S5Lu244CCCgotIOaPkuS7tiBpZO+8mmBjeXFtcS5wbHVnaW5zdG9yZWAKLSDpnIDopoEgWWVzUGxheU11c2ljICoqMy4wLjAqKiDlj4rku6XkuIoKCiMjIOi/meaYr+S7gOS5iAoKLSDmnKzmj5Lku7bkvJrlh7rnjrDlnKggWWVzUGxheU11c2ljIOeahCoq6Z+z5LmQ5p2l5rqQKirliJfooajph4zjgILpgInkuK3lroPvvIzpppbpobXlsLHmmK8qKuaPkuS7tuaxh+aAu+mhtSoq44CCCi0g5rGH5oC76aG15oqK5q+P5LiqIGB5ZXNwbGF5bXVzaWMtcGx1Z2luYCDku5PlupPlsZXnpLrkuLrkuIDlvKDmnaHnm67ljaHvvIjlkI3np7A95o+S5Lu25ZCN44CB5LiT6L6RPeS7k+W6k+OAgeatjOaJiz3kvZzogIXvvInjgIIKLSAqKuWPs+mUruadoeebrioq5Ye6546w6Ieq5a6a5LmJ6I+c5Y2V77yaCiAgLSAqKuWkjeWItuWuieijhemTvuaOpSoq77ya5aSN5Yi2IGBnaXRodWIuY29tL+S9nOiAhS/ku5PlupNg77yM5Yiw6K6+572uIOKGkiDmj5Lku7Yg4oaSIOWuieijheaPkuS7tueymOi0tOWNs+WPr+Wuieijhe+8mwogIC0gKirmiZPlvIAgR2l0SHViIOS7k+W6kyoq77ya55So57O757uf5rWP6KeI5Zmo5omT5byA5LuT5bqT6aG177ybCiAgLSAqKuafpeeci+ivpuaDhSoq77ya5by556qX5pi+56S6566A5LuL44CB5a6J6KOF6ZO+5o6l44CB5pif5qCH44CB6K645Y+v44CB5pyA6L+R5pu05paw44CB5L2c6ICF44CCCi0g5p2h55uu5piv5o+S5Lu26ICM6Z2e5q2M5puy77yM5Y+M5Ye75pKt5pS+5Lya5o+Q56S644CM5LiN6IO95pKt5pS+44CN77yIYHN0cmVhbWAg5oqbIGB1bmF2YWlsYWJsZWDvvInjgIIKCiMjIOWuieijhQoKKirmlrnlvI8gMe+8mkdpdEh1YiDpk77mjqXlronoo4UqKgoKWWVzUGxheU11c2ljIOKGkiDorr7nva4g4oaSIOaPkuS7tiDihpLjgIzlronoo4Xmj5Lku7bjgI3vvIznspjotLTvvJoKCmBgYApnaXRodWIuY29tL2N5cW1xL3lwbS1wbHVnaW4tcGx1Z2luc3RvcmUKYGBgCgoqKuaWueW8jyAy77ya5pys5Zyw5paH5Lu25aS55a6J6KOFKioKCuS4i+i9vSBSZWxlYXNlIHppcO+8iOaIluWFi+mahuacrOS7k+W6k++8ie+8jOeUqOOAjOS7juacrOWcsOaWh+S7tuWkueWuieijheKApuOAjemAieWMheWQqyBgcGx1Z2luLmpzb25gIOeahOebruW9leOAggoK6KOF5aW95ZCO5Zyo6K6+572uIOKGkiDmj5Lku7Yg4oaS44CM6Z+z5LmQ5p2l5rqQ44CN6YeM6YCJ5Lit44CM5o+S5Lu25rGH5oC744CN77yM5Y2z5Y+v6L+b5YWl5rGH5oC76aG144CCCgojIyDmlbDmja7mnaXmupAKCjEuICoq5Li75p2l5rqQKirvvJpHaXRIdWIgU2VhcmNoIEFQSe+8iGB0b3BpYzp5ZXNwbGF5bXVzaWMtcGx1Z2luYO+8ie+8jOi/m+WFpeaxh+aAu+mhteaXtuWunuaXtuaLieWPlu+8jOW5tue8k+WtmOWcqAogICDmj5Lku7bmlbDmja7nm67lvZXvvIg1IOWIhumSn+acieaViOacn++8jOWFvOmhviBHaXRIdWIg5Yy/5ZCN5o6l5Y+j55qE6ZmQ5rWB77yJ44CCCjIuICoq5L+d5bqV5p2l5rqQKirvvJrmj5Lku7blhoXltYzkuIDku73lt7Lnn6Xmj5Lku7bliJfooajvvIjlrpjmlrnmj5Lku7YgKyDmnKzkvZzogIXmj5Lku7bnrYnvvInjgILlvZMgR2l0SHViIEFQSSDkuI3lj6/nlKgKICAg77yI6ZmQ5rWB44CB5pat572R77yJ5LiU5peg57yT5a2Y5pe25L2/55So77yM5L+d6K+B6aG16Z2i5aeL57uI5pyJ5YaF5a6544CCCgo+IOadg+mZkO+8iOingSBgcGx1Z2luLmpzb25g77yJ77ya5Y+q6K6/6ZeuIGBhcGkuZ2l0aHViLmNvbWDjgIFgZ2l0aHViLmNvbWAg5LiOIGAqLmdpdGh1YnVzZXJjb250ZW50LmNvbWDvvIwKPiDnlKjkuo7mi4nlj5bor53popjliJfooajkuI7liqDovb3ku5PlupPlm77moIcv5L2c6ICF5aS05YOP44CC6Zmk5q2k5LmL5aSW5LiN6K6/6Zeu5Lu75L2V5YW25LuW56uZ54K544CCCgojIyDmm7TmlrAKCuS/ruaUuSBgcGx1Z2luLmpzb25gIOeahCBgdmVyc2lvbmAg5ZCO77yM5Y+R5LiA5Liq54mI5pys5Y+35LiA6Ie055qEIEdpdEh1YiBSZWxlYXNl77yIdGFnIGB2MS4xLjBgIOaIliBgMS4xLjBg77yJ77yMCuW6lOeUqOS8muWcqOaPkuS7tuWNoeeJh+S4iuaYvuekuuOAjOabtOaWsOOAjeOAggoKIyMg5Y2P6K6uCgpbTUlUXShMSUNFTlNFKeOAguacrOaPkuS7tuWPquaYr+iBmuWQiOWxleekuuesrOS4ieaWueaPkuS7tuS/oeaBr++8jOS4jeWMheWQq+OAgeS4jeWIhuWPkeS7u+S9lemfs+S5kOWGheWuueOAggo=
+# cyqmq.pluginstore — YesPlayMusic 内嵌音源插件汇总页
+
+一个 YesPlayMusic 插件，内部内嵌一份**音源插件汇总页**：展示所有打了
+[`yesplaymusic-plugin`](https://github.com/topics/yesplaymusic-plugin) 话题的插件。
+
+- 插件 id：`cyqmq.pluginstore`
+- 需要 YesPlayMusic **3.0.0** 及以上
+
+## 这是什么
+
+- 本插件会出现在 YesPlayMusic 的**音乐来源**列表里。选中它，首页就是**插件汇总页**。
+- 汇总页把每个 `yesplaymusic-plugin` 仓库展示为一张条目卡（名称=插件名、专辑=仓库、歌手=作者）。
+- **右键条目**出现自定义菜单：
+  - **复制安装链接**：复制 `github.com/作者/仓库`，到设置 → 插件 → 安装插件粘贴即可安装；
+  - **打开 GitHub 仓库**：用系统浏览器打开仓库页；
+  - **查看详情**：弹窗显示简介、安装链接、星标、许可、最近更新、作者。
+- 条目是插件而非歌曲，双击播放会提示「不能播放」（`stream` 抛 `unavailable`）。
+
+## 安装
+
+**方式 1：GitHub 链接安装**
+
+YesPlayMusic → 设置 → 插件 →「安装插件」，粘贴：
+
+```
+github.com/cyqmq/ypm-plugin-pluginstore
+```
+
+**方式 2：本地文件夹安装**
+
+下载 Release zip（或克隆本仓库），用「从本地文件夹安装…」选包含 `plugin.json` 的目录。
+
+装好后在设置 → 插件 →「音乐来源」里选中「插件汇总」，即可进入汇总页。
+
+## 数据来源
+
+1. **主来源**：GitHub Search API（`topic:yesplaymusic-plugin`），进入汇总页时实时拉取，并缓存在
+   插件数据目录（5 分钟有效期，兼顾 GitHub 匿名接口的限流）。
+2. **保底来源**：插件内嵌一份已知插件列表（官方插件 + 本作者插件等）。当 GitHub API 不可用
+   （限流、断网）且无缓存时使用，保证页面始终有内容。
+
+> 权限（见 `plugin.json`）：只访问 `api.github.com`、`github.com` 与 `*.githubusercontent.com`，
+> 用于拉取话题列表与加载仓库图标/作者头像。除此之外不访问任何其他站点。
+
+## 更新
+
+修改 `plugin.json` 的 `version` 后，发一个版本号一致的 GitHub Release（tag `v1.1.0` 或 `1.1.0`），
+应用会在插件卡片上显示「更新」。
+
+## 协议
+
+[MIT](LICENSE)。本插件只是聚合展示第三方插件信息，不包含、不分发任何音乐内容。
