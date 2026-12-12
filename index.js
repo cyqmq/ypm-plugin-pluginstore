@@ -1,1 +1,250 @@
-Ly8gY3lxbXEucGx1Z2luc3RvcmUg4oCUIOWGheW1jOmfs+a6kOaPkuS7tuaxh+aAu+mhtQovLwovLyDov5nkuKrmj5Lku7blnKggWWVzUGxheU11c2ljIOeahOOAjOmfs+S5kOadpea6kOOAjemHjOWNoOS4gOS4quS9jee9ruOAgumAieS4reWug+i/m+WFpeeahOmmlumhte+8jAovLyDlsLHmmK/kuIDku73lrp7ml7bmm7TmlrDnmoTjgIx5ZXNwbGF5bXVzaWMtcGx1Z2luIOivnemimOaPkuS7tuOAjeaxh+aAu+mhteOAggovLwovLyDmlbDmja7mnaXmupDvvJoKLy8gICAxLiDkuLvmnaXmupAg4oCU4oCUIEdpdEh1YiBTZWFyY2ggQVBJIOeahCB0b3BpYzp5ZXNwbGF5bXVzaWMtcGx1Z2lu77yM5a6e5pe25ouJ5Y+W5bm257yT5a2Y77ybCi8vICAgMi4g5L+d5bqV5p2l5rqQIOKAlOKAlCDmj5Lku7blhoXltYzliJfooajvvIxHaXRIdWIgQVBJIOWksei0pe+8iOmZkOa1gS/mlq3nvZHvvInkuJTmsqHmnInnvJPlrZjml7bkvb/nlKjjgIIKLy8KLy8g5p2h55uu5LiN5piv5q2M5puy77yac3RyZWFtIOS8muaKmyB1bmF2YWlsYWJsZe+8jOaJgOS7peWPjOWHu+aSreaUvuS4jeS6hu+8m+S4u+imgeS6pOS6kuaYr+WPs+mUruiPnOWNleOAggoKY29uc3QgR0lUSFVCID0gImh0dHBzOi8vYXBpLmdpdGh1Yi5jb20iOwpjb25zdCBUT1BJQyA9ICJ5ZXNwbGF5bXVzaWMtcGx1Z2luIjsKY29uc3QgQ0FDSEVfS0VZID0gInBsdWdpbnMiOwpjb25zdCBDQUNIRV9UVEwgPSA1ICogNjAgKiAxMDAwOyAvLyA1IOWIhumSn++8jOWFvOmhvuOAjOWunuaXtuOAjeWSjCBHaXRIdWIg5Yy/5ZCNIDEwIOasoS/liIbnmoTpmZDmtYEKY29uc3QgUEFHRV9TSVpFID0gNTA7CgovLyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KLy8g5L+d5bqV5p2l5rqQ77yIR2l0SHViIEFQSSDkuI3lj6/nlKjml7bkvb/nlKjvvIkKLy8gW+S7k+W6k+WFqOWQjSwg5pi+56S65ZCNLCDnroDku4tdCi8vIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpjb25zdCBGQUxMQkFDSyA9IFsKICBbInFpZXIyMjIveXBtLXBsdWdpbi1zdWJzb25pYyIsICJTdWJzb25pYyAvIE5hdmlkcm9tZSIsICLlrpjmlrnmj5Lku7bvvIzov57mjqUgU3Vic29uaWMgLyBOYXZpZHJvbWUg562J5YW85a6555qE6Ieq5bu66Z+z5LmQ5pyN5Yqh5Zmo44CCIl0sCiAgWyJxaWVyMjIyL3lwbS1wbHVnaW4tamVsbHlmaW4iLCAiSmVsbHlmaW4iLCAi5a6Y5pa55o+S5Lu277yM6L+e5o6l6Ieq5bu655qEIEplbGx5ZmluIOWqkuS9k+acjeWKoeWZqOOAgiJdLAogIFsicWllcjIyMi95cG0tcGx1Z2luLWVtYnkiLCAiRW1ieSIsICLlrpjmlrnmj5Lku7bvvIzov57mjqXoh6rlu7rnmoQgRW1ieSDlqpLkvZPmnI3liqHlmajjgIIiXSwKICBbInFpZXIyMjIveXBtLXBsdWdpbi1wbGV4IiwgIlBsZXgiLCAi5a6Y5pa55o+S5Lu277yM6L+e5o6l6Ieq5bu655qEIFBsZXgg5aqS5L2T5pyN5Yqh5Zmo44CCIl0sCiAgWyJjeXFtcS95cG0tcGx1Z2luLWJvZGlhbiIsICLms6Lngrnpn7PkuZAiLCAi5rOi54K56Z+z5LmQIChCb2RpYW4gTXVzaWMpIOmfs+a6kOaPkuS7tuOAgiJdLAogIFsiY3lxbXEveXBtLXN0ZWFtLXN0YXR1cyIsICJTdGVhbSDnirbmgIEiLCAi5oqK5q2j5Zyo5ZCs55qE5q2M5a6e5pe25ZCM5q2l5YiwIFN0ZWFtIOWlveWPi+eKtuaAge+8iOWGhee9ruahpeaOpeeoi+W6jyArIOaJq+eggeeZu+W9le+8ieOAgiJdLAogIFsiYWxpdXhxL3lwbS1wbHVnaW4tbmV0ZWFzZSIsICLnvZHmmJPkupHpn7PkuZAiLCAi5omr56CB55m75b2V572R5piT5LqR77yM5rWP6KeI5q2M5Y2V44CB5q+P5pel5o6o6I2Q5LiO5o6S6KGM5qac44CCIl0sCiAgWyJseW16enloL3lwbS1wbHVnaW4tbmV0ZWFzZSIsICLnvZHmmJPkupHpn7PkuZAiLCAi572R5piT5LqR6Z+z5LmQ5rqQ77ya5omr56CB55m75b2V77yM5pSv5oyB5oiR55qE5LqR55uY44CB5Zub5qGj6Z+z6LSo5LiO5aSa6K+t6KiA55WM6Z2i44CCIl0KXTsKCi8vIOS4reaWh+aYvuekuuWQjeS4jueugOS7i++8iOimhuebliBHaXRIdWIg5Y6f5aeL6Iux5paH5o+P6L+w77yM5bGV56S65pu057uf5LiA77yJCmNvbnN0IEtOT1dOID0gewogICJxaWVyMjIyL3lwbS1wbHVnaW4tc3Vic29uaWMiOiB7IG5hbWU6ICJTdWJzb25pYyAvIE5hdmlkcm9tZSIsIGRlc2M6ICLlrpjmlrnmj5Lku7bvvIzov57mjqUgU3Vic29uaWMgLyBOYXZpZHJvbWUg562J5YW85a6555qE6Ieq5bu66Z+z5LmQ5pyN5Yqh5Zmo44CCIiB9LAogICJxaWVyMjIyL3lwbS1wbHVnaW4tamVsbHlmaW4iOiB7IG5hbWU6ICJKZWxseWZpbiIsIGRlc2M6ICLlrpjmlrnmj5Lku7bvvIzov57mjqXoh6rlu7rnmoQgSmVsbHlmaW4g5aqS5L2T5pyN5Yqh5Zmo77yM5pKt5pS+56eB5Lq66Z+z5LmQ5bqT44CCIiB9LAogICJxaWVyMjIyL3lwbS1wbHVnaW4tZW1ieSI6IHsgbmFtZTogIkVtYnkiLCBkZXNjOiAi5a6Y5pa55o+S5Lu277yM6L+e5o6l6Ieq5bu655qEIEVtYnkg5aqS5L2T5pyN5Yqh5Zmo77yM5pKt5pS+56eB5Lq66Z+z5LmQ5bqT44CCIiB9LAogICJxaWVyMjIyL3lwbS1wbHVnaW4tcGxleCI6IHsgbmFtZTogIlBsZXgiLCBkZXNjOiAi5a6Y5pa55o+S5Lu277yM6L+e5o6l6Ieq5bu655qEIFBsZXgg5aqS5L2T5pyN5Yqh5Zmo77yM5pKt5pS+56eB5Lq66Z+z5LmQ5bqT44CCIiB9LAogICJjeXFtcS95cG0tcGx1Z2luLWJvZGlhbiI6IHsgbmFtZTogIuazoueCuemfs+S5kCIsIGRlc2M6ICLms6Lngrnpn7PkuZAgKEJvZGlhbiBNdXNpYykg6Z+z5rqQ5o+S5Lu277ya5puy5bqT44CB5q2M5Y2V5LiO5pKt5pS+44CCIiB9LAogICJjeXFtcS95cG0tc3RlYW0tc3RhdHVzIjogeyBuYW1lOiAiU3RlYW0g54q25oCBIiwgZGVzYzogIuaKiuato+WcqOWQrOeahOatjOWunuaXtuWQjOatpeWIsCBTdGVhbSDlpb3lj4vnirbmgIHvvIjlhoXnva7moaXmjqXnqIvluo8gKyDmiavnoIHnmbvlvZXvvInjgIIiIH0sCiAgImFsaXV4cS95cG0tcGx1Z2luLW5ldGVhc2UiOiB7IG5hbWU6ICLnvZHmmJPkupHpn7PkuZAiLCBkZXNjOiAi5omr56CB55m75b2V572R5piT5LqR77yM5rWP6KeI5q2M5Y2V44CB5q+P5pel5o6o6I2Q44CB56eB5Lq6IEZNIOS4juaOkuihjOamnOOAgiIgfSwKICAibHltenp5aC95cG0tcGx1Z2luLW5ldGVhc2UiOiB7IG5hbWU6ICLnvZHmmJPkupHpn7PkuZAiLCBkZXNjOiAi572R5piT5LqR6Z+z5LmQ5rqQ77ya5omr56CB55m75b2V77yM5pSv5oyB5oiR55qE5LqR55uY44CB5Zub5qGj6Z+z6LSo5LiO5aSa6K+t6KiA55WM6Z2i44CCIiB9LAogICJseW16enloL3lwbS1wbHVnaW4tcXFtdXNpYyI6IHsgbmFtZTogIlFRIOmfs+S5kCIsIGRlc2M6ICJRUSDpn7PkuZDpn7PmupDmj5Lku7bvvJrnmbvlvZXlkI7kvb/nlKggUVEg6Z+z5LmQ5puy5bqT44CB5q2M5Y2V5LiO5pKt5pS+44CCIiB9Cn07CgovLyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KLy8g5pWw5o2u5bGCCi8vIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpmdW5jdGlvbiBub3JtYWxpemVSZXBvKHJlcG8pIHsKICBjb25zdCBmdWxsID0gcmVwby5mdWxsX25hbWU7CiAgY29uc3QgayA9IEtOT1dOW2Z1bGxdIHx8IHt9OwogIHJldHVybiB7CiAgICBpZDogZnVsbCwKICAgIG5hbWU6IGsubmFtZSB8fCByZXBvLm5hbWUgfHwgZnVsbCwKICAgIGRlc2M6IGsuZGVzYyB8fCByZXBvLmRlc2NyaXB0aW9uIHx8ICIiLAogICAgc3RhcnM6IHJlcG8uc3RhcmdhemVyc19jb3VudCA/PyAwLAogICAgYXV0aG9yOiAocmVwby5vd25lciAmJiByZXBvLm93bmVyLmxvZ2luKSB8fCBmdWxsLnNwbGl0KCIvIilbMF0sCiAgICBhdmF0YXI6IChyZXBvLm93bmVyICYmIHJlcG8ub3duZXIuYXZhdGFyX3VybCkgfHwgIiIsCiAgICBsaWNlbnNlOiAocmVwby5saWNlbnNlICYmIHJlcG8ubGljZW5zZS5zcGR4X2lkKSB8fCAiIiwKICAgIHVwZGF0ZWQ6IHJlcG8udXBkYXRlZF9hdCB8fCAiIiwKICAgIHVybDogcmVwby5odG1sX3VybCB8fCBgaHR0cHM6Ly9naXRodWIuY29tLyR7ZnVsbH1gCiAgfTsKfQoKZnVuY3Rpb24gZmFsbGJhY2tMaXN0KCkgewogIHJldHVybiBGQUxMQkFDSy5tYXAoKHJvdykgPT4gKHsKICAgIGlkOiByb3dbMF0sCiAgICBuYW1lOiByb3dbMV0sCiAgICBkZXNjOiByb3dbMl0sCiAgICBzdGFyczogMCwKICAgIGF1dGhvcjogcm93WzBdLnNwbGl0KCIvIilbMF0sCiAgICBhdmF0YXI6ICIiLAogICAgbGljZW5zZTogIiIsCiAgICB1cGRhdGVkOiAiIiwKICAgIHVybDogYGh0dHBzOi8vZ2l0aHViLmNvbS8ke3Jvd1swXX1gCiAgfSkpOwp9Cgphc3luYyBmdW5jdGlvbiBmZXRjaFRvcGljKCkgewogIGNvbnN0IHVybCA9IGAke0dJVEhVQn0vc2VhcmNoL3JlcG9zaXRvcmllcz9xPXRvcGljOiR7VE9QSUN9JnNvcnQ9c3RhcnMmb3JkZXI9ZGVzYyZwZXJfcGFnZT0xMDBgOwogIGNvbnN0IHIgPSBhd2FpdCBmZXRjaCh1cmwsIHsKICAgIHNpZ25hbDogQWJvcnRTaWduYWwudGltZW91dCgxNTAwMCksCiAgICBoZWFkZXJzOiB7IEFjY2VwdDogImFwcGxpY2F0aW9uL3ZuZC5naXRodWIranNvbiIsICJVc2VyLUFnZW50IjogInllc3BsYXltdXNpYy1wbHVnaW4iIH0KICB9KTsKICBpZiAoIXIub2spIHRocm93IG5ldyBFcnJvcihgR2l0SHViIEFQSSAke3Iuc3RhdHVzfWApOwogIGNvbnN0IGRhdGEgPSBhd2FpdCByLmpzb24oKTsKICBjb25zdCBpdGVtcyA9IGRhdGEuaXRlbXMgfHwgW107CiAgaWYgKCFpdGVtcy5sZW5ndGgpIHRocm93IG5ldyBFcnJvcigiR2l0SHViIOi/lOWbnuepuuWIl+ihqCIpOwogIHJldHVybiBpdGVtcy5tYXAobm9ybWFsaXplUmVwbyk7Cn0KCmFzeW5jIGZ1bmN0aW9uIGdldFBsdWdpbnMoKSB7CiAgY29uc3QgY2FjaGVkID0gaG9zdC5zdG9yYWdlLmdldChDQUNIRV9LRVkpOwogIGlmIChjYWNoZWQgJiYgRGF0ZS5ub3coKSAtIChjYWNoZWQuZmV0Y2hlZEF0IHx8IDApIDwgQ0FDSEVfVFRMKSByZXR1cm4gY2FjaGVkLmxpc3Q7CiAgdHJ5IHsKICAgIGNvbnN0IGxpc3QgPSBhd2FpdCBmZXRjaFRvcGljKCk7CiAgICB0cnkgewogICAgICBob3N0LnN0b3JhZ2Uuc2V0KENBQ0hFX0tFWSwgeyBmZXRjaGVkQXQ6IERhdGUubm93KCksIGxpc3QgfSk7CiAgICB9IGNhdGNoIHsKICAgICAgLy8g57yT5a2Y5aSx6LSl5LiN5b2x5ZON5pys5qyh5bGV56S6CiAgICB9CiAgICByZXR1cm4gbGlzdDsKICB9IGNhdGNoIChlKSB7CiAgICBpZiAoY2FjaGVkICYmIGNhY2hlZC5saXN0KSByZXR1cm4gY2FjaGVkLmxpc3Q7CiAgICByZXR1cm4gZmFsbGJhY2tMaXN0KCk7CiAgfQp9CgovLyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KLy8g5bGV56S65bGC77ya5oqK5LuT5bqT5pig5bCE5oiQIFRyYWNrIOihjO+8jOiuqeWPs+mUruiPnOWNle+8iHRyYWNrTWVude+8ieWPr+eUqAovLyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KZnVuY3Rpb24gdG9UcmFjayhwKSB7CiAgcmV0dXJuIHsKICAgIGlkOiBwLmlkLAogICAgbmFtZTogcC5uYW1lLAogICAgYXJ0aXN0czogcC5hdmF0YXIKICAgICAgPyBbeyBpZDogcC5hdXRob3IsIG5hbWU6IHAuYXV0aG9yLCBpbWFnZVVybDogcC5hdmF0YXIgfV0KICAgICAgOiBbeyBpZDogcC5hdXRob3IsIG5hbWU6IHAuYXV0aG9yIH1dLAogICAgYWxidW06IHAuYXZhdGFyCiAgICAgID8geyBpZDogYGFsYnVtLSR7cC5pZH1gLCBuYW1lOiBwLmlkLnNwbGl0KCIvIilbMV0gfHwgcC5uYW1lLCBpbWFnZVVybDogcC5hdmF0YXIgfQogICAgICA6IHsgaWQ6IGBhbGJ1bS0ke3AuaWR9YCwgbmFtZTogcC5pZC5zcGxpdCgiLyIpWzFdIHx8IHAubmFtZSB9LAogICAgdXJsOiBwLnVybAogIH07Cn0KCmZ1bmN0aW9uIGZvcm1hdERhdGUoaXNvKSB7CiAgaWYgKCFpc28pIHJldHVybiAi5pyq55+lIjsKICBjb25zdCB0ID0gbmV3IERhdGUoaXNvKTsKICBpZiAoTnVtYmVyLmlzTmFOKHQuZ2V0VGltZSgpKSkgcmV0dXJuICLmnKrnn6UiOwogIGNvbnN0IG1tID0gU3RyaW5nKHQuZ2V0TW9udGgoKSArIDEpLnBhZFN0YXJ0KDIsICIwIik7CiAgY29uc3QgZGQgPSBTdHJpbmcodC5nZXREYXRlKCkpLnBhZFN0YXJ0KDIsICIwIik7CiAgcmV0dXJuIGAke3QuZ2V0RnVsbFllYXIoKX0tJHttbX0tJHtkZH1gOwp9CgpmdW5jdGlvbiBkZXRhaWxNZXNzYWdlKHApIHsKICBjb25zdCBsaW5lcyA9IFsKICAgIHAuZGVzYyB8fCAi77yI5peg5o+P6L+w77yJIiwKICAgICIiLAogICAgYOWuieijhemTvuaOpe+8mmdpdGh1Yi5jb20vJHtwLmlkfWAsCiAgICBg5pif5qCH77yaJHtwLnN0YXJzfWAsCiAgICBg6K645Y+v77yaJHtwLmxpY2Vuc2UgfHwgIuacquefpSJ9YCwKICAgIGDmnIDov5Hmm7TmlrDvvJoke2Zvcm1hdERhdGUocC51cGRhdGVkKX1gLAogICAgYOS9nOiAhe+8miR7cC5hdXRob3J9YCwKICAgICIiLAogICAgIuWuieijheaWueazle+8mlllc1BsYXlNdXNpYyDihpIg6K6+572uIOKGkiDmj5Lku7Yg4oaSIOWuieijheaPkuS7tu+8jOeymOi0tOS4iumdoueahOWuieijhemTvuaOpeOAgiIKICBdOwogIHJldHVybiBsaW5lcy5qb2luKCJcbiIpOwp9CgovLyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KLy8g5a+85Ye655qE5pON5L2cCi8vIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpleHBvcnQgYXN5bmMgZnVuY3Rpb24gaG9tZSgpIHsKICBjb25zdCBsaXN0ID0gYXdhaXQgZ2V0UGx1Z2lucygpOwogIGNvbnN0IG9mZmljaWFsID0gbGlzdC5maWx0ZXIoKHApID0+IHAuYXV0aG9yID09PSAicWllcjIyMiIpOwogIGNvbnN0IGNvbW11bml0eSA9IGxpc3QuZmlsdGVyKChwKSA9PiBwLmF1dGhvciAhPT0gInFpZXIyMjIiKTsKICBjb25zdCBzZWN0aW9ucyA9IFtdOwogIGlmIChvZmZpY2lhbC5sZW5ndGgpIHNlY3Rpb25zLnB1c2goeyB0aXRsZTogIuWumOaWueaPkuS7tiIsIHN0eWxlOiAic29uZ3MiLCB0cmFja3M6IG9mZmljaWFsLm1hcCh0b1RyYWNrKSB9KTsKICBpZiAoY29tbXVuaXR5Lmxlbmd0aCkgc2VjdGlvbnMucHVzaCh7IHRpdGxlOiBg56S+5Yy65o+S5Lu277yIJHtUT1BJQ33vvIlgLCBzdHlsZTogInNvbmdzIiwgdHJhY2tzOiBjb21tdW5pdHkubWFwKHRvVHJhY2spIH0pOwogIHJldHVybiB7IHNlY3Rpb25zIH07Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBzZWFyY2goeyBxdWVyeSwga2luZCwgb2Zmc2V0ID0gMCB9KSB7CiAgY29uc3QgbGlzdCA9IGF3YWl0IGdldFBsdWdpbnMoKTsKICBjb25zdCBxID0gKHF1ZXJ5IHx8ICIiKS50cmltKCkudG9Mb3dlckNhc2UoKTsKICBjb25zdCBmaWx0ZXJlZCA9IGxpc3QuZmlsdGVyKAogICAgKHApID0+CiAgICAgICFxIHx8CiAgICAgIHAubmFtZS50b0xvd2VyQ2FzZSgpLmluY2x1ZGVzKHEpIHx8CiAgICAgIHAuZGVzYy50b0xvd2VyQ2FzZSgpLmluY2x1ZGVzKHEpIHx8CiAgICAgIHAuaWQudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhxKSB8fAogICAgICBwLmF1dGhvci50b0xvd2VyQ2FzZSgpLmluY2x1ZGVzKHEpCiAgKTsKICBjb25zdCBmcm9tID0gTnVtYmVyKG9mZnNldCkgfHwgMDsKICBjb25zdCBvdXQgPSB7fTsKICBpZiAoIWtpbmQgfHwga2luZCA9PT0gInRyYWNrcyIpIHsKICAgIG91dC50cmFja3MgPSBmaWx0ZXJlZC5zbGljZShmcm9tLCBmcm9tICsgUEFHRV9TSVpFKS5tYXAodG9UcmFjayk7CiAgICBvdXQubW9yZSA9IGZyb20gKyBQQUdFX1NJWkUgPCBmaWx0ZXJlZC5sZW5ndGg7CiAgfQogIHJldHVybiBvdXQ7Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBzdWdnZXN0KHsgcXVlcnkgfSkgewogIGNvbnN0IGxpc3QgPSBhd2FpdCBnZXRQbHVnaW5zKCk7CiAgY29uc3QgcSA9IChxdWVyeSB8fCAiIikudHJpbSgpLnRvTG93ZXJDYXNlKCk7CiAgaWYgKCFxKSByZXR1cm4gW107CiAgY29uc3QgbmFtZXMgPSBuZXcgU2V0KCk7CiAgZm9yIChjb25zdCBwIG9mIGxpc3QpIHsKICAgIGlmIChwLm5hbWUudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhxKSkgbmFtZXMuYWRkKHAubmFtZSk7CiAgICBpZiAobmFtZXMuc2l6ZSA+PSA4KSBicmVhazsKICB9CiAgcmV0dXJuIFsuLi5uYW1lc107Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBzdHJlYW0oKSB7CiAgY29uc3QgZSA9IG5ldyBFcnJvcigi6L+Z5piv5o+S5Lu25p2h55uu77yM5LiN6IO95pKt5pS+77yb6K+35Y+z6ZSu5L2/55So6I+c5Y2VIik7CiAgZS5jb2RlID0gInVuYXZhaWxhYmxlIjsKICB0aHJvdyBlOwp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gdHJhY2tNZW51KCkgewogIHJldHVybiB7CiAgICBpdGVtczogWwogICAgICB7IGlkOiAiY29weSIsIHRpdGxlOiAi5aSN5Yi25a6J6KOF6ZO+5o6lIiB9LAogICAgICB7IGlkOiAib3BlbiIsIHRpdGxlOiAi5omT5byAIEdpdEh1YiDku5PlupMiIH0sCiAgICAgIHsgaWQ6ICJkZXRhaWwiLCB0aXRsZTogIuafpeeci+ivpuaDhSIgfQogICAgXSwKICAgIGhpZGU6IFsicGxheSIsICJuZXh0IiwgInF1ZXVlIiwgImxpa2UiLCAiYWRkVG9QbGF5bGlzdCIsICJhbGJ1bSIsICJhcnRpc3QiLCAic2ltaWxhciIsICJkaXNsaWtlIiwgInJlbW92ZSJdCiAgfTsKfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIG1lbnVBY3Rpb24oeyBpZCwgdHJhY2sgfSkgewogIGNvbnN0IHAgPSB7CiAgICBpZDogdHJhY2suaWQsCiAgICBuYW1lOiB0cmFjay5uYW1lLAogICAgZGVzYzogdHJhY2suYWxidW0/Lm5hbWUgPyB0cmFjay5hbGJ1bS5uYW1lIDogdHJhY2submFtZSwKICAgIGF1dGhvcjogKHRyYWNrLmFydGlzdHMgJiYgdHJhY2suYXJ0aXN0c1swXT8ubmFtZSkgfHwgIiIsCiAgICB1cmw6IHRyYWNrLnVybCB8fCBgaHR0cHM6Ly9naXRodWIuY29tLyR7dHJhY2suaWR9YCwKICAgIHN0YXJzOiAwLAogICAgbGljZW5zZTogIiIsCiAgICB1cGRhdGVkOiAiIgogIH07CiAgLy8g5LuO57yT5a2Y6YeM6KGl5YWo5pif5qCHL+iuuOWPry/mm7TmlrDml7bpl7TvvIh0cmFjayDph4zkuI3luKbov5nkupvvvIkKICBjb25zdCBsaXN0ID0gYXdhaXQgZ2V0UGx1Z2lucygpOwogIGNvbnN0IGZ1bGwgPSBsaXN0LmZpbmQoKHgpID0+IHguaWQgPT09IHAuaWQpOwogIGlmIChmdWxsKSB7CiAgICBwLmRlc2MgPSBmdWxsLmRlc2M7CiAgICBwLnN0YXJzID0gZnVsbC5zdGFyczsKICAgIHAubGljZW5zZSA9IGZ1bGwubGljZW5zZTsKICAgIHAudXBkYXRlZCA9IGZ1bGwudXBkYXRlZDsKICB9CgogIGlmIChpZCA9PT0gImNvcHkiKSB7CiAgICByZXR1cm4geyBjb3B5OiBgZ2l0aHViLmNvbS8ke3AuaWR9YCwgdG9hc3Q6IGDlt7LlpI3liLbvvJpnaXRodWIuY29tLyR7cC5pZH1gIH07CiAgfQogIGlmIChpZCA9PT0gIm9wZW4iKSB7CiAgICBob3N0Lm9wZW5VUkwocC51cmwpOwogICAgcmV0dXJuIHsgdG9hc3Q6IGDlt7LmiZPlvIAgJHtwLmlkfWAgfTsKICB9CiAgaWYgKGlkID09PSAiZGV0YWlsIikgewogICAgY29uc3Qgb2sgPSBhd2FpdCBob3N0LnVpLmRpYWxvZyh7CiAgICAgIHRpdGxlOiBwLm5hbWUsCiAgICAgIG1lc3NhZ2U6IGRldGFpbE1lc3NhZ2UocCksCiAgICAgIGNvbmZpcm1UZXh0OiAi55+l6YGT5LqGIgogICAgfSk7CiAgICBpZiAoIW9rKSByZXR1cm4ge307CiAgICByZXR1cm4geyBjb3B5OiBgZ2l0aHViLmNvbS8ke3AuaWR9YCwgdG9hc3Q6ICLlt7LlpI3liLblronoo4Xpk77mjqUiIH07CiAgfQogIHJldHVybiB7fTsKfQo=
+// cyqmq.pluginstore — 内嵌音源插件汇总页
+//
+// 这个插件在 YesPlayMusic 的「音乐来源」里占一个位置。选中它进入的首页，
+// 就是一份实时更新的「yesplaymusic-plugin 话题插件」汇总页。
+//
+// 数据来源：
+//   1. 主来源 —— GitHub Search API 的 topic:yesplaymusic-plugin，实时拉取并缓存；
+//   2. 保底来源 —— 插件内嵌列表，GitHub API 失败（限流/断网）且没有缓存时使用。
+//
+// 条目不是歌曲：stream 会抛 unavailable，所以双击播放不了；主要交互是右键菜单。
+
+const GITHUB = "https://api.github.com";
+const TOPIC = "yesplaymusic-plugin";
+const CACHE_KEY = "plugins";
+const CACHE_TTL = 5 * 60 * 1000; // 5 分钟，兼顾「实时」和 GitHub 匿名 10 次/分的限流
+const PAGE_SIZE = 50;
+
+// ---------------------------------------------------------------------------
+// 保底来源（GitHub API 不可用时使用）
+// [仓库全名, 显示名, 简介]
+// ---------------------------------------------------------------------------
+const FALLBACK = [
+  ["qier222/ypm-plugin-subsonic", "Subsonic / Navidrome", "官方插件，连接 Subsonic / Navidrome 等兼容的自建音乐服务器。"],
+  ["qier222/ypm-plugin-jellyfin", "Jellyfin", "官方插件，连接自建的 Jellyfin 媒体服务器。"],
+  ["qier222/ypm-plugin-emby", "Emby", "官方插件，连接自建的 Emby 媒体服务器。"],
+  ["qier222/ypm-plugin-plex", "Plex", "官方插件，连接自建的 Plex 媒体服务器。"],
+  ["cyqmq/ypm-plugin-bodian", "波点音乐", "波点音乐 (Bodian Music) 音源插件。"],
+  ["cyqmq/ypm-steam-status", "Steam 状态", "把正在听的歌实时同步到 Steam 好友状态（内置桥接程序 + 扫码登录）。"],
+  ["aliuxq/ypm-plugin-netease", "网易云音乐", "扫码登录网易云，浏览歌单、每日推荐与排行榜。"],
+  ["lymzzyh/ypm-plugin-netease", "网易云音乐", "网易云音乐源：扫码登录，支持我的云盘、四档音质与多语言界面。"]
+];
+
+// 中文显示名与简介（覆盖 GitHub 原始英文描述，展示更统一）
+const KNOWN = {
+  "qier222/ypm-plugin-subsonic": { name: "Subsonic / Navidrome", desc: "官方插件，连接 Subsonic / Navidrome 等兼容的自建音乐服务器。" },
+  "qier222/ypm-plugin-jellyfin": { name: "Jellyfin", desc: "官方插件，连接自建的 Jellyfin 媒体服务器，播放私人音乐库。" },
+  "qier222/ypm-plugin-emby": { name: "Emby", desc: "官方插件，连接自建的 Emby 媒体服务器，播放私人音乐库。" },
+  "qier222/ypm-plugin-plex": { name: "Plex", desc: "官方插件，连接自建的 Plex 媒体服务器，播放私人音乐库。" },
+  "cyqmq/ypm-plugin-bodian": { name: "波点音乐", desc: "波点音乐 (Bodian Music) 音源插件：曲库、歌单与播放。" },
+  "cyqmq/ypm-steam-status": { name: "Steam 状态", desc: "把正在听的歌实时同步到 Steam 好友状态（内置桥接程序 + 扫码登录）。" },
+  "aliuxq/ypm-plugin-netease": { name: "网易云音乐", desc: "扫码登录网易云，浏览歌单、每日推荐、私人 FM 与排行榜。" },
+  "lymzzyh/ypm-plugin-netease": { name: "网易云音乐", desc: "网易云音乐源：扫码登录，支持我的云盘、四档音质与多语言界面。" },
+  "lymzzyh/ypm-plugin-qqmusic": { name: "QQ 音乐", desc: "QQ 音乐音源插件：登录后使用 QQ 音乐曲库、歌单与播放。" }
+};
+
+// ---------------------------------------------------------------------------
+// 数据层
+// ---------------------------------------------------------------------------
+function normalizeRepo(repo) {
+  const full = repo.full_name;
+  const k = KNOWN[full] || {};
+  return {
+    id: full,
+    name: k.name || repo.name || full,
+    desc: k.desc || repo.description || "",
+    stars: repo.stargazers_count ?? 0,
+    author: (repo.owner && repo.owner.login) || full.split("/")[0],
+    avatar: (repo.owner && repo.owner.avatar_url) || "",
+    license: (repo.license && repo.license.spdx_id) || "",
+    updated: repo.updated_at || "",
+    url: repo.html_url || `https://github.com/${full}`
+  };
+}
+
+function fallbackList() {
+  return FALLBACK.map((row) => ({
+    id: row[0],
+    name: row[1],
+    desc: row[2],
+    stars: 0,
+    author: row[0].split("/")[0],
+    avatar: "",
+    license: "",
+    updated: "",
+    url: `https://github.com/${row[0]}`
+  }));
+}
+
+async function fetchTopic() {
+  const url = `${GITHUB}/search/repositories?q=topic:${TOPIC}&sort=stars&order=desc&per_page=100`;
+  const r = await fetch(url, {
+    signal: AbortSignal.timeout(15000),
+    headers: { Accept: "application/vnd.github+json", "User-Agent": "yesplaymusic-plugin" }
+  });
+  if (!r.ok) throw new Error(`GitHub API ${r.status}`);
+  const data = await r.json();
+  const items = data.items || [];
+  if (!items.length) throw new Error("GitHub 返回空列表");
+  return items.map(normalizeRepo);
+}
+
+async function getPlugins() {
+  const cached = host.storage.get(CACHE_KEY);
+  if (cached && Date.now() - (cached.fetchedAt || 0) < CACHE_TTL) return cached.list;
+  try {
+    const list = await fetchTopic();
+    try {
+      host.storage.set(CACHE_KEY, { fetchedAt: Date.now(), list });
+    } catch {
+      // 缓存失败不影响本次展示
+    }
+    return list;
+  } catch (e) {
+    if (cached && cached.list) return cached.list;
+    return fallbackList();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 展示层：把仓库映射成 Track 行，让右键菜单（trackMenu）可用
+// ---------------------------------------------------------------------------
+function toTrack(p) {
+  return {
+    id: p.id,
+    name: p.name,
+    artists: p.avatar
+      ? [{ id: p.author, name: p.author, imageUrl: p.avatar }]
+      : [{ id: p.author, name: p.author }],
+    album: p.avatar
+      ? { id: `album-${p.id}`, name: p.id.split("/")[1] || p.name, imageUrl: p.avatar }
+      : { id: `album-${p.id}`, name: p.id.split("/")[1] || p.name },
+    url: p.url
+  };
+}
+
+function formatDate(iso) {
+  if (!iso) return "未知";
+  const t = new Date(iso);
+  if (Number.isNaN(t.getTime())) return "未知";
+  const mm = String(t.getMonth() + 1).padStart(2, "0");
+  const dd = String(t.getDate()).padStart(2, "0");
+  return `${t.getFullYear()}-${mm}-${dd}`;
+}
+
+function detailMessage(p) {
+  const lines = [
+    p.desc || "（无描述）",
+    "",
+    `安装链接：github.com/${p.id}`,
+    `星标：${p.stars}`,
+    `许可：${p.license || "未知"}`,
+    `最近更新：${formatDate(p.updated)}`,
+    `作者：${p.author}`,
+    "",
+    "安装方法：YesPlayMusic → 设置 → 插件 → 安装插件，粘贴上面的安装链接。"
+  ];
+  return lines.join("\n");
+}
+
+// ---------------------------------------------------------------------------
+// 导出的操作
+// ---------------------------------------------------------------------------
+export async function home() {
+  const list = await getPlugins();
+  const official = list.filter((p) => p.author === "qier222");
+  const community = list.filter((p) => p.author !== "qier222");
+  const sections = [];
+  if (official.length) sections.push({ title: "官方插件", style: "songs", tracks: official.map(toTrack) });
+  if (community.length) sections.push({ title: `社区插件（${TOPIC}）`, style: "songs", tracks: community.map(toTrack) });
+  return { sections };
+}
+
+export async function search({ query, kind, offset = 0 }) {
+  const list = await getPlugins();
+  const q = (query || "").trim().toLowerCase();
+  const filtered = list.filter(
+    (p) =>
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.desc.toLowerCase().includes(q) ||
+      p.id.toLowerCase().includes(q) ||
+      p.author.toLowerCase().includes(q)
+  );
+  const from = Number(offset) || 0;
+  const out = {};
+  if (!kind || kind === "tracks") {
+    out.tracks = filtered.slice(from, from + PAGE_SIZE).map(toTrack);
+    out.more = from + PAGE_SIZE < filtered.length;
+  }
+  return out;
+}
+
+export async function suggest({ query }) {
+  const list = await getPlugins();
+  const q = (query || "").trim().toLowerCase();
+  if (!q) return [];
+  const names = new Set();
+  for (const p of list) {
+    if (p.name.toLowerCase().includes(q)) names.add(p.name);
+    if (names.size >= 8) break;
+  }
+  return [...names];
+}
+
+export async function stream() {
+  const e = new Error("这是插件条目，不能播放；请右键使用菜单");
+  e.code = "unavailable";
+  throw e;
+}
+
+export async function trackMenu() {
+  return {
+    items: [
+      { id: "copy", title: "复制安装链接" },
+      { id: "open", title: "打开 GitHub 仓库" },
+      { id: "detail", title: "查看详情" }
+    ],
+    hide: ["play", "next", "queue", "like", "addToPlaylist", "album", "artist", "similar", "dislike", "remove"]
+  };
+}
+
+export async function menuAction({ id, track }) {
+  const p = {
+    id: track.id,
+    name: track.name,
+    desc: track.album?.name ? track.album.name : track.name,
+    author: (track.artists && track.artists[0]?.name) || "",
+    url: track.url || `https://github.com/${track.id}`,
+    stars: 0,
+    license: "",
+    updated: ""
+  };
+  // 从缓存里补全星标/许可/更新时间（track 里不带这些）
+  const list = await getPlugins();
+  const full = list.find((x) => x.id === p.id);
+  if (full) {
+    p.desc = full.desc;
+    p.stars = full.stars;
+    p.license = full.license;
+    p.updated = full.updated;
+  }
+
+  if (id === "copy") {
+    return { copy: `github.com/${p.id}`, toast: `已复制：github.com/${p.id}` };
+  }
+  if (id === "open") {
+    host.openURL(p.url);
+    return { toast: `已打开 ${p.id}` };
+  }
+  if (id === "detail") {
+    const ok = await host.ui.dialog({
+      title: p.name,
+      message: detailMessage(p),
+      confirmText: "知道了"
+    });
+    if (!ok) return {};
+    return { copy: `github.com/${p.id}`, toast: "已复制安装链接" };
+  }
+  return {};
+}
