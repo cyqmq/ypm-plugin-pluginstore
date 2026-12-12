@@ -1,7 +1,8 @@
 # cyqmq.pluginstore — YesPlayMusic 内嵌音源插件汇总页
 
-一个 YesPlayMusic 插件，内部内嵌一份**音源插件汇总页**：展示所有打了
-[`yesplaymusic-plugin`](https://github.com/topics/yesplaymusic-plugin) 话题的插件。
+一个 YesPlayMusic 插件，内部内嵌一份**音源插件汇总页**：展示打了
+[`yesplaymusic-plugin`](https://github.com/topics/yesplaymusic-plugin) 话题的插件，
+并合并 GitHub Pages 上手动策展的清单（用于补录**未打话题标签**的插件）。
 
 - 插件 id：`cyqmq.pluginstore`
 - 需要 YesPlayMusic **3.0.0** 及以上
@@ -9,7 +10,7 @@
 ## 这是什么
 
 - 本插件会出现在 YesPlayMusic 的**音乐来源**列表里。选中它，首页就是**插件汇总页**。
-- 汇总页把每个 `yesplaymusic-plugin` 仓库展示为一张条目卡（名称=插件名、专辑=仓库、歌手=作者）。
+- 汇总页把每个插件仓库展示为一张条目卡（名称=插件名、专辑=仓库、歌手=作者）。
 - **右键条目**出现自定义菜单：
   - **复制安装链接**：复制 `github.com/作者/仓库`，到设置 → 插件 → 安装插件粘贴即可安装；
   - **打开 GitHub 仓库**：用系统浏览器打开仓库页；
@@ -34,13 +35,22 @@ github.com/cyqmq/ypm-plugin-pluginstore
 
 ## 数据来源
 
-1. **主来源**：GitHub Search API（`topic:yesplaymusic-plugin`），进入汇总页时实时拉取，并缓存在
-   插件数据目录（5 分钟有效期，兼顾 GitHub 匿名接口的限流）。
-2. **保底来源**：插件内嵌一份已知插件列表（官方插件 + 本作者插件等）。当 GitHub API 不可用
-   （限流、断网）且无缓存时使用，保证页面始终有内容。
+1. **策展清单**：GitHub Pages 的 [`plugins.json`](https://github.com/cyqmq/yesplaymusic-plugins/blob/main/plugins.json)
+   里的 `curated` —— 手动维护，用来补录**没打话题标签**的插件，也可覆盖名字/简介/官方标记。
+2. **实时发现**：GitHub Search API（`topic:yesplaymusic-plugin`），进入汇总页时实时拉取。
+3. **保底**：插件内嵌一份已知插件列表。当 GitHub Pages 与 GitHub API 都不可用（限流、断网）
+   且无缓存时使用，保证页面始终有内容。
 
-> 权限（见 `plugin.json`）：只访问 `api.github.com`、`github.com` 与 `*.githubusercontent.com`，
-> 用于拉取话题列表与加载仓库图标/作者头像。除此之外不访问任何其他站点。
+清单与缓存存于插件数据目录，5 分钟有效期（兼顾 GitHub 匿名接口的限流）。三者合并后去重，
+策展清单的名字/简介优先，实时数据补充星标、许可与更新时间。
+
+### 后端地址设置
+
+插件设置里的**汇总页后端地址**默认指向 `https://cyqmq.github.io/yesplaymusic-plugins`；
+如你改用了其他 Pages 地址，在设置里填一下即可（清单里用 `{setting:server}` 声明了该域名）。
+
+> 权限（见 `plugin.json`）：只访问 `api.github.com`、`github.com`、`*.githubusercontent.com` 与
+> `cyqmq.github.io`，用于拉取话题列表、策展清单与加载仓库图标/作者头像。
 
 ## 更新
 
