@@ -39,10 +39,16 @@ github.com/cyqmq/ypm-plugin-pluginstore
    —— 由后端仓库的 `build.js` 生成：合并 `curated.json`（手动策展，补录**没打话题标签**的插件）
    与 GitHub 话题 `topic:yesplaymusic-plugin`，并**解析好每个仓库的 logo**（icon.png → icon.jpg → icon.webp）。
    名字/简介/官方标记/logo 以此为准。
-2. **实时发现（兜底）**：GitHub Search API（`topic:yesplaymusic-plugin`），①不可用时使用。
-3. **缓存（兜底）**：上次成功拉取的列表（①②都不可用时使用，哪怕已过期）。
+2. **同源兜底**：Pages 域名不可达时，改拉同一份 `plugins.json` 的
+   `raw.githubusercontent.com` 地址。
+3. **实时发现（兜底）**：GitHub Search API（`topic:yesplaymusic-plugin`），①②都不可用时使用。
+   此时插件会**本地探测一次** `icon.png` / `icon.jpg` 补齐 logo（不会覆盖后端已解析好的 logo），
+   避免整页只剩作者头像。
+4. **缓存（兜底）**：上次成功拉取的列表（①②③都不可用时使用，哪怕已过期）。
 
-合并后去重，**不内置任何固定列表，也不在插件里解析 logo**（logo 由后端解析）；缓存存于插件数据目录，5 分钟有效期。
+合并后去重；缓存存于插件数据目录，5 分钟有效期。**缓存 key 带结构版本号（`plugins_2`）**——
+插件「更新」只替换文件、不会清缓存，不加版本号的话，旧的无 logo 列表会在有效期内命中，
+表现成「更新了却没变化，必须卸载重装才刷新」。改字段结构时把 `CACHE_VER` +1 即可让旧缓存失效。
 
 ### 后端地址
 
