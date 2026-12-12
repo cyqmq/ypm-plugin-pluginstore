@@ -220,7 +220,7 @@ export async function home() {
   const community = list.filter((p) => !p.official);
   const sections = [];
   if (official.length) sections.push({ title: "官方插件", style: "songs", tracks: official.map(toTrack) });
-  if (community.length) sections.push({ title: `社区插件（${TOPIC} + 策展）`, style: "songs", tracks: community.map(toTrack) });
+  if (community.length) sections.push({ title: "社区插件", style: "songs", tracks: community.map(toTrack) });
   return { sections };
 }
 
