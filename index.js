@@ -28,27 +28,29 @@ const CACHE_KEY = "plugins";
 // 缓存结构版本：改动存储结构/字段（如新增 logo 解析）时 +1。
 // 插件「更新」只替换文件、不清 host.storage，旧缓存会命中导致页面不刷新；
 // 版本号变更是让旧缓存失效、更新后自动重新拉取的唯一可靠手段。
-const CACHE_VER = 2;
+const CACHE_VER = 3;
 const cacheKey = `${CACHE_KEY}_${CACHE_VER}`;
 const CACHE_TTL = 5 * 60 * 1000; // 5 分钟，兼顾「实时」和 GitHub 匿名接口的限流
 const PAGE_SIZE = 50;
 const TIMEOUT = 15000;
 // 播放器本体，不是插件，需排除
 const EXCLUDE = new Set(["qier222/YesPlayMusic"]);
+// 首页分类顺序（未列出的归「其他」）
+const CATEGORY_ORDER = ["音源", "媒体库", "功能", "汇总", "其他"];
 
 // 中文显示名与简介（覆盖 GitHub 原始英文描述，展示更统一）
 const KNOWN = {
-  "qier222/ypm-plugin-subsonic": { name: "Subsonic / Navidrome", desc: "官方插件，连接 Subsonic / Navidrome 等兼容的自建音乐服务器。" },
-  "qier222/ypm-plugin-jellyfin": { name: "Jellyfin", desc: "官方插件，连接自建的 Jellyfin 媒体服务器，播放私人音乐库。" },
-  "qier222/ypm-plugin-emby": { name: "Emby", desc: "官方插件，连接自建的 Emby 媒体服务器，播放私人音乐库。" },
-  "qier222/ypm-plugin-plex": { name: "Plex", desc: "官方插件，连接自建的 Plex 媒体服务器，播放私人音乐库。" },
-  "qier222/ypm-plugin-lastfm": { name: "Last.fm", desc: "官方插件，用自己的 API key 把听歌记录上报到 Last.fm。" },
-  "cyqmq/ypm-plugin-bodian": { name: "波点音乐", desc: "波点音乐 (Bodian Music) 音源插件：曲库、歌单与播放。" },
-  "cyqmq/ypm-steam-status": { name: "Steam 状态", desc: "把正在听的歌实时同步到 Steam 好友状态（内置桥接程序 + 扫码登录）。" },
-  "cyqmq/ypm-plugin-pluginstore": { name: "插件汇总", desc: "内嵌音源插件汇总页：展示 yesplaymusic-plugin 话题插件，右键复制安装链接 / 打开仓库 / 查看详情。" },
-  "aliuxq/ypm-plugin-netease": { name: "网易云音乐", desc: "扫码登录网易云，浏览歌单、每日推荐、私人 FM 与排行榜。" },
-  "lymzzyh/ypm-plugin-netease": { name: "网易云音乐", desc: "网易云音乐源：扫码登录，支持我的云盘、四档音质与多语言界面。" },
-  "lymzzyh/ypm-plugin-qqmusic": { name: "QQ 音乐", desc: "QQ 音乐音源插件：登录后使用 QQ 音乐曲库、歌单与播放。" }
+  "qier222/ypm-plugin-subsonic": { name: "Subsonic / Navidrome", desc: "官方插件，连接 Subsonic / Navidrome 等兼容的自建音乐服务器。", category: "媒体库" },
+  "qier222/ypm-plugin-jellyfin": { name: "Jellyfin", desc: "官方插件，连接自建的 Jellyfin 媒体服务器，播放私人音乐库。", category: "媒体库" },
+  "qier222/ypm-plugin-emby": { name: "Emby", desc: "官方插件，连接自建的 Emby 媒体服务器，播放私人音乐库。", category: "媒体库" },
+  "qier222/ypm-plugin-plex": { name: "Plex", desc: "官方插件，连接自建的 Plex 媒体服务器，播放私人音乐库。", category: "媒体库" },
+  "qier222/ypm-plugin-lastfm": { name: "Last.fm", desc: "官方插件，用自己的 API key 把听歌记录上报到 Last.fm。", category: "功能" },
+  "cyqmq/ypm-plugin-bodian": { name: "波点音乐", desc: "波点音乐 (Bodian Music) 音源插件：曲库、歌单与播放。", category: "音源" },
+  "cyqmq/ypm-steam-status": { name: "Steam 状态", desc: "把正在听的歌实时同步到 Steam 好友状态（内置桥接程序 + 扫码登录）。", category: "功能" },
+  "cyqmq/ypm-plugin-pluginstore": { name: "插件汇总", desc: "内嵌音源插件汇总页：展示 yesplaymusic-plugin 话题插件，右键复制安装链接 / 打开仓库 / 查看详情。", category: "汇总" },
+  "aliuxq/ypm-plugin-netease": { name: "网易云音乐", desc: "扫码登录网易云，浏览歌单、每日推荐、私人 FM 与排行榜。", category: "音源" },
+  "lymzzyh/ypm-plugin-netease": { name: "网易云音乐", desc: "网易云音乐源：扫码登录，支持我的云盘、四档音质与多语言界面。", category: "音源" },
+  "lymzzyh/ypm-plugin-qqmusic": { name: "QQ 音乐", desc: "QQ 音乐音源插件：登录后使用 QQ 音乐曲库、歌单与播放。", category: "音源" }
 };
 
 // ---------------------------------------------------------------------------
@@ -70,7 +72,8 @@ function normalizeCurated(c) {
     license: c.license || "",
     updated: c.updated || "",
     url: c.url || `https://github.com/${repo}`,
-    official: c.official ?? author === "qier222"
+    official: c.official ?? author === "qier222",
+    category: k.category || c.category || "其他"
   };
 }
 
@@ -114,7 +117,8 @@ function normalizeRepo(repo) {
     license: (repo.license && repo.license.spdx_id) || "",
     updated: repo.updated_at || "",
     url: repo.html_url || `https://github.com/${full}`,
-    official: ((repo.owner && repo.owner.login) || full.split("/")[0]) === "qier222"
+    official: ((repo.owner && repo.owner.login) || full.split("/")[0]) === "qier222",
+    category: k.category || "其他"
   };
 }
 
@@ -256,6 +260,7 @@ function detailMessage(p) {
     p.desc || "（无描述）",
     "",
     `安装链接：github.com/${p.id}`,
+    `分类：${p.category || "其他"}`,
     `星标：${p.stars}`,
     `喜欢：${p.likes || 0} 👍 · 评论：${p.commentCount || 0} 条`,
     `许可：${p.license || "未知"}`,
@@ -377,10 +382,11 @@ export async function likeComment({ commentId, on }) {
 // ---------------------------------------------------------------------------
 // 插件 → 歌单卡片（歌单形式）
 function toPluginPlaylist(p, likes = 0) {
+  const cat = p.category && p.category !== "其他" ? `【${p.category}】 ` : "";
   return {
     id: p.id,
     name: p.name,
-    subtitle: `${p.author} · ★${p.stars} · 👍${likes}`,
+    subtitle: `${cat}${p.author} · ★${p.stars} · 👍${likes}`,
     imageUrl: p.logo || p.avatar,
     description: p.desc || "",
     trackCount: 1
@@ -404,13 +410,18 @@ export async function home() {
   const byStars = list.slice().sort((a, b) => b.stars - a.stars);
   const sections = [];
 
-  // ① 插件 —— 歌单形式
-  if (byStars.length) {
+  // ① 插件 —— 按分类分组（歌单形式）
+  const cats = CATEGORY_ORDER.filter((c) => byStars.some((p) => p.category === c));
+  const rest = byStars.filter((p) => !cats.includes(p.category));
+  if (rest.length) cats.push("其他");
+  for (const cat of cats) {
+    const items = cat === "其他" ? rest : byStars.filter((p) => p.category === cat);
+    if (!items.length) continue;
     sections.push({
-      title: "插件",
-      subtitle: "歌单形式 · 点击歌单查看插件详情",
+      title: cat,
+      subtitle: `${items.length} 个插件 · 点击歌单查看插件详情`,
       style: "shelf",
-      playlists: byStars.map((p) => toPluginPlaylist(p, (stats.get(p.id) || {}).likes || 0))
+      playlists: items.map((p) => toPluginPlaylist(p, (stats.get(p.id) || {}).likes || 0))
     });
   }
 
@@ -449,8 +460,9 @@ export async function playlist({ id }) {
     owner: p.author,
     imageUrl: p.logo || p.avatar,
     subtitle: `${p.author} · ★${p.stars} · 👍${likes}`,
-    trackCount: 6,
+    trackCount: 7,
     tracks: [
+      infoTrack(p, "category", "分类", p.category || "其他"),
       infoTrack(p, "author", "作者", p.author),
       infoTrack(p, "stars", "星标", `${p.stars}`),
       infoTrack(p, "likes", "喜欢数", `${likes} 👍（该插件评论的点赞总数）`),
@@ -502,7 +514,8 @@ export async function search({ query, kind, offset = 0 }) {
       p.name.toLowerCase().includes(q) ||
       p.desc.toLowerCase().includes(q) ||
       p.id.toLowerCase().includes(q) ||
-      p.author.toLowerCase().includes(q)
+      p.author.toLowerCase().includes(q) ||
+      (p.category || "").toLowerCase().includes(q)
   );
   const from = Number(offset) || 0;
   const out = {};
@@ -570,7 +583,8 @@ export async function menuAction({ id, track }) {
     url: track.url || `https://github.com/${track.id}`,
     stars: 0,
     license: "",
-    updated: ""
+    updated: "",
+    category: "其他"
   };
   // 从缓存/实时数据里补全星标、许可、更新时间（track 里不带这些）
   const list = await getPlugins();
@@ -580,6 +594,7 @@ export async function menuAction({ id, track }) {
     p.stars = full.stars;
     p.license = full.license;
     p.updated = full.updated;
+    p.category = full.category || "其他";
   }
   // 补全喜欢数 / 评论数（来自评论后端的 /api/data）
   const stats = await fetchSocialStats();
