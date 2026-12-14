@@ -35,9 +35,6 @@ const PAGE_SIZE = 50;
 const TIMEOUT = 15000;
 // 播放器本体，不是插件，需排除
 const EXCLUDE = new Set(["qier222/YesPlayMusic"]);
-// 作者主页在插件里用歌单承载：歌单 id 形如 "author:<login>"，
-// 歌单内的歌曲就是该作者的插件（歌单能显示详情，歌曲列表更适合展示多个插件）。
-const AUTHOR_PREFIX = "author:";
 
 // 中文显示名与简介（覆盖 GitHub 原始英文描述，展示更统一）
 const KNOWN = {
@@ -349,58 +346,116 @@ export async function likeComment({ commentId, on }) {
 // ---------------------------------------------------------------------------
 // 导出的操作
 // ---------------------------------------------------------------------------
-// 作者 → 歌单卡片（该作者的全部插件）
-function toAuthorPlaylists(list) {
-  const map = new Map();
-  for (const p of list) {
-    if (!map.has(p.author)) map.set(p.author, []);
-    map.get(p.author).push(p);
-  }
-  const out = [];
-  for (const [author, plugins] of map) {
-    const ordered = plugins.slice().sort((a, b) => b.stars - a.stars);
-    out.push({
-      id: AUTHOR_PREFIX + author,
-      name: author,
-      subtitle: `${ordered.length} 个插件`,
-      imageUrl: (ordered.find((x) => x.logo || x.avatar) || {}).logo || ordered[0].avatar || "",
-      trackCount: ordered.length
-    });
-  }
-  return out.sort((a, b) => b.trackCount - a.trackCount);
+// 插件 → 歌单卡片（歌单形式）
+function toPluginPlaylist(p) {
+  return {
+    id: p.id,
+    name: p.name,
+    subtitle: `${p.author} · ★${p.stars}`,
+    imageUrl: p.logo || p.avatar,
+    description: p.desc || "",
+    trackCount: 1
+  };
+}
+
+// 作者 → 艺人卡片（艺人形式），点开查看该作者的全部插件
+function toArtistCard(author, plugins) {
+  return {
+    id: author,
+    name: author,
+    imageUrl:
+      (plugins.find((x) => x.logo || x.avatar) || {}).logo ||
+      (plugins[0] || {}).avatar ||
+      ""
+  };
 }
 
 export async function home() {
   const list = await getPlugins();
-  const official = toAuthorPlaylists(list.filter((p) => p.official));
-  const community = toAuthorPlaylists(list.filter((p) => !p.official));
+  const byStars = list.slice().sort((a, b) => b.stars - a.stars);
   const sections = [];
-  if (official.length) sections.push({ title: "官方插件", subtitle: "按作者分组 · 点击查看该作者的全部插件", style: "shelf", playlists: official });
-  if (community.length) sections.push({ title: "社区插件", subtitle: "按作者分组 · 点击查看该作者的全部插件", style: "shelf", playlists: community });
+
+  // ① 插件 —— 歌单形式
+  if (byStars.length) {
+    sections.push({
+      title: "插件",
+      subtitle: "歌单形式 · 点击歌单查看插件详情",
+      style: "shelf",
+      playlists: byStars.map(toPluginPlaylist)
+    });
+  }
+
+  // ② 作者 —— 艺人形式（显示作者有什么插件）
+  const byAuthor = new Map();
+  for (const p of byStars) {
+    if (!byAuthor.has(p.author)) byAuthor.set(p.author, []);
+    byAuthor.get(p.author).push(p);
+  }
+  const artists = [...byAuthor.entries()]
+    .map(([author, plugins]) => toArtistCard(author, plugins))
+    .sort((a, b) => (byAuthor.get(b.id)?.length || 0) - (byAuthor.get(a.id)?.length || 0));
+  if (artists.length) {
+    sections.push({
+      title: "作者",
+      subtitle: "艺人形式 · 点击作者查看他/她的全部插件",
+      style: "shelf",
+      artists
+    });
+  }
   return { sections };
 }
 
-// 打开歌单 = 打开作者主页：歌单内歌曲就是该作者的全部插件
+// 打开插件歌单 = 插件详情：歌单内放该插件的资料行（作者/星标/许可/更新时间/仓库）
 export async function playlist({ id }) {
-  const aid = typeof id === "string" ? id : (id && id.id) || "";
-  const author = aid.startsWith(AUTHOR_PREFIX) ? aid.slice(AUTHOR_PREFIX.length) : "";
-  if (!author) return { id: aid, name: "未知作者", tracks: [] };
+  const pid = typeof id === "string" ? id : (id && id.id) || "";
   const list = await getPlugins();
-  const own = list
-    .filter((p) => p.author === author)
-    .sort((a, b) => b.stars - a.stars);
-  const card = toAuthorPlaylists(own)[0] || {};
+  const p = list.find((x) => x.id === pid);
+  if (!p) return { id: pid, name: "未知插件", tracks: [] };
   return {
-    id: aid,
-    name: card.name || author,
-    subtitle: `${own.length} 个插件`,
-    imageUrl: card.imageUrl || "",
-    trackCount: own.length,
-    tracks: own.map(toTrack)
+    id: p.id,
+    name: p.name,
+    description: p.desc || "",
+    owner: p.author,
+    imageUrl: p.logo || p.avatar,
+    subtitle: `${p.author} · ★${p.stars}`,
+    trackCount: 5,
+    tracks: [
+      infoTrack(p, "author", "作者", p.author),
+      infoTrack(p, "stars", "星标", `${p.stars}`),
+      infoTrack(p, "license", "许可", p.license || "未知"),
+      infoTrack(p, "updated", "最近更新", formatDate(p.updated)),
+      infoTrack(p, "repo", "GitHub 仓库", p.id, p.url)
+    ]
   };
 }
 
-export const searchKinds = ["tracks", "playlists"];
+// 打开作者（艺人）= 该作者的全部插件
+export async function artist({ id }) {
+  const aid = typeof id === "string" ? id : (id && id.id) || "";
+  const list = await getPlugins();
+  const own = list.filter((p) => p.author === aid).sort((a, b) => b.stars - a.stars);
+  const card = toArtistCard(aid, own);
+  return {
+    ...card,
+    tracks: own.map(toTrack),
+    albums: own.length ? [toPluginPlaylist(own[0])] : [],
+    related: []
+  };
+}
+
+// 歌单内的「歌曲」= 插件的资料行（不可播放，右键可用）
+function infoTrack(p, key, label, value, url) {
+  return {
+    id: `${p.id}|${key}`,
+    name: label,
+    artists: [{ id: p.id, name: String(value || "—") }],
+    album: { id: `${p.id}|${key}`, name: String(value || "—") },
+    url,
+    unavailable: true
+  };
+}
+
+export const searchKinds = ["tracks", "playlists", "artists"];
 
 export async function search({ query, kind, offset = 0 }) {
   const list = await getPlugins();
@@ -419,16 +474,20 @@ export async function search({ query, kind, offset = 0 }) {
     out.tracks = filtered.slice(from, from + PAGE_SIZE).map(toTrack);
     out.more = from + PAGE_SIZE < filtered.length;
   } else if (kind === "playlists") {
+    const playlists = filtered.slice().sort((a, b) => b.stars - a.stars).map(toPluginPlaylist);
+    out.playlists = playlists.slice(from, from + PAGE_SIZE);
+    out.more = from + PAGE_SIZE < playlists.length;
+  } else if (kind === "artists") {
     const byAuthor = new Map();
     for (const p of filtered) {
       if (!byAuthor.has(p.author)) byAuthor.set(p.author, []);
       byAuthor.get(p.author).push(p);
     }
-    const playlists = [...byAuthor.values()]
-      .map((ps) => toAuthorPlaylists(ps)[0])
-      .sort((a, b) => b.trackCount - a.trackCount);
-    out.playlists = playlists.slice(from, from + PAGE_SIZE);
-    out.more = from + PAGE_SIZE < playlists.length;
+    const artists = [...byAuthor.entries()]
+      .map(([author, ps]) => toArtistCard(author, ps))
+      .sort((a, b) => (byAuthor.get(b.id)?.length || 0) - (byAuthor.get(a.id)?.length || 0));
+    out.artists = artists.slice(from, from + PAGE_SIZE);
+    out.more = from + PAGE_SIZE < artists.length;
   }
   return out;
 }
