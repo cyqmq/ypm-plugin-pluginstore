@@ -1,7 +1,7 @@
 {
   "id": "cyqmq.pluginstore",
   "name": "插件汇总",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "内嵌的 YesPlayMusic 音源插件汇总页：实时展示打了 yesplaymusic-plugin 话题的插件，并合并 GitHub Pages 上手动策展的清单（可补录未打话题标签的插件）。右键可复制安装链接、打开仓库、查看详情。",
   "author": "cyqmq",
   "repository": "https://github.com/cyqmq/ypm-plugin-pluginstore",
