@@ -257,6 +257,7 @@ function detailMessage(p) {
     "",
     `安装链接：github.com/${p.id}`,
     `星标：${p.stars}`,
+    `喜欢：${p.likes || 0} 👍 · 评论：${p.commentCount || 0} 条`,
     `许可：${p.license || "未知"}`,
     `最近更新：${formatDate(p.updated)}`,
     `作者：${p.author}`,
@@ -291,6 +292,34 @@ async function fetchComments(pluginId) {
   if (!r.ok) throw new Error(`评论后端 ${r.status}`);
   const d = await r.json();
   return Array.isArray(d.comments) ? d.comments : [];
+}
+
+// 社交统计：一次性拉 /api/data，按插件聚合「喜欢数」（该插件所有评论的点赞之和）
+// 与评论条数。用于歌单副标题、歌单详情与右键详情；带缓存，失败不影响展示。
+let socialStats = null;
+let socialStatsAt = 0;
+async function fetchSocialStats() {
+  const now = Date.now();
+  if (socialStats && now - socialStatsAt < CACHE_TTL) return socialStats;
+  try {
+    const r = await fetch(`${COMMENTS_API}/api/data`, { signal: AbortSignal.timeout(TIMEOUT) });
+    if (!r.ok) throw new Error(`社交数据 ${r.status}`);
+    const d = await r.json();
+    const byPlugin = d.plugins || {};
+    const map = new Map();
+    for (const pid of Object.keys(byPlugin)) {
+      const arr = Array.isArray(byPlugin[pid]) ? byPlugin[pid] : [];
+      map.set(pid, {
+        likes: arr.reduce((s, c) => s + (c.likes || 0), 0),
+        comments: arr.length
+      });
+    }
+    socialStats = map;
+    socialStatsAt = now;
+    return map;
+  } catch {
+    return socialStats || new Map();
+  }
 }
 
 const COMMENT_PAGE = 20;
@@ -347,11 +376,11 @@ export async function likeComment({ commentId, on }) {
 // 导出的操作
 // ---------------------------------------------------------------------------
 // 插件 → 歌单卡片（歌单形式）
-function toPluginPlaylist(p) {
+function toPluginPlaylist(p, likes = 0) {
   return {
     id: p.id,
     name: p.name,
-    subtitle: `${p.author} · ★${p.stars}`,
+    subtitle: `${p.author} · ★${p.stars} · 👍${likes}`,
     imageUrl: p.logo || p.avatar,
     description: p.desc || "",
     trackCount: 1
@@ -371,6 +400,7 @@ function toArtistCard(author) {
 
 export async function home() {
   const list = await getPlugins();
+  const stats = await fetchSocialStats();
   const byStars = list.slice().sort((a, b) => b.stars - a.stars);
   const sections = [];
 
@@ -380,7 +410,7 @@ export async function home() {
       title: "插件",
       subtitle: "歌单形式 · 点击歌单查看插件详情",
       style: "shelf",
-      playlists: byStars.map(toPluginPlaylist)
+      playlists: byStars.map((p) => toPluginPlaylist(p, (stats.get(p.id) || {}).likes || 0))
     });
   }
 
@@ -404,23 +434,26 @@ export async function home() {
   return { sections };
 }
 
-// 打开插件歌单 = 插件详情：歌单内放该插件的资料行（作者/星标/许可/更新时间/仓库）
+// 打开插件歌单 = 插件详情：歌单内放该插件的资料行（作者/星标/许可/更新时间/仓库/喜欢）
 export async function playlist({ id }) {
   const pid = typeof id === "string" ? id : (id && id.id) || "";
   const list = await getPlugins();
   const p = list.find((x) => x.id === pid);
   if (!p) return { id: pid, name: "未知插件", tracks: [] };
+  const stats = await fetchSocialStats();
+  const likes = (stats.get(pid) || {}).likes || 0;
   return {
     id: p.id,
     name: p.name,
     description: p.desc || "",
     owner: p.author,
     imageUrl: p.logo || p.avatar,
-    subtitle: `${p.author} · ★${p.stars}`,
-    trackCount: 5,
+    subtitle: `${p.author} · ★${p.stars} · 👍${likes}`,
+    trackCount: 6,
     tracks: [
       infoTrack(p, "author", "作者", p.author),
       infoTrack(p, "stars", "星标", `${p.stars}`),
+      infoTrack(p, "likes", "喜欢数", `${likes} 👍（该插件评论的点赞总数）`),
       infoTrack(p, "license", "许可", p.license || "未知"),
       infoTrack(p, "updated", "最近更新", formatDate(p.updated)),
       infoTrack(p, "repo", "GitHub 仓库", p.id, p.url)
@@ -432,12 +465,15 @@ export async function playlist({ id }) {
 export async function artist({ id }) {
   const aid = typeof id === "string" ? id : (id && id.id) || "";
   const list = await getPlugins();
+  const stats = await fetchSocialStats();
   const own = list.filter((p) => p.author === aid).sort((a, b) => b.stars - a.stars);
   const card = toArtistCard(aid, own);
   return {
     ...card,
     tracks: own.map(toTrack),
-    albums: own.length ? [toPluginPlaylist(own[0])] : [],
+    albums: own.length
+      ? [toPluginPlaylist(own[0], (stats.get(own[0].id) || {}).likes || 0)]
+      : [],
     related: []
   };
 }
@@ -458,6 +494,7 @@ export const searchKinds = ["tracks", "playlists", "artists"];
 
 export async function search({ query, kind, offset = 0 }) {
   const list = await getPlugins();
+  const stats = await fetchSocialStats();
   const q = (query || "").trim().toLowerCase();
   const filtered = list.filter(
     (p) =>
@@ -473,7 +510,10 @@ export async function search({ query, kind, offset = 0 }) {
     out.tracks = filtered.slice(from, from + PAGE_SIZE).map(toTrack);
     out.more = from + PAGE_SIZE < filtered.length;
   } else if (kind === "playlists") {
-    const playlists = filtered.slice().sort((a, b) => b.stars - a.stars).map(toPluginPlaylist);
+    const playlists = filtered
+      .slice()
+      .sort((a, b) => b.stars - a.stars)
+      .map((p) => toPluginPlaylist(p, (stats.get(p.id) || {}).likes || 0));
     out.playlists = playlists.slice(from, from + PAGE_SIZE);
     out.more = from + PAGE_SIZE < playlists.length;
   } else if (kind === "artists") {
@@ -515,11 +555,6 @@ export async function trackMenu() {
       { id: "copy", title: "复制安装链接" },
       { id: "open", title: "打开 GitHub 仓库" },
       { id: "detail", title: "查看详情" },
-      { id: "rate5", title: "⭐ 评 5 星（最好）" },
-      { id: "rate4", title: "⭐ 评 4 星" },
-      { id: "rate3", title: "⭐ 评 3 星" },
-      { id: "rate2", title: "⭐ 评 2 星" },
-      { id: "rate1", title: "⭐ 评 1 星（最差）" },
       { id: "comments", title: "💬 查看评论" }
     ],
     hide: ["play", "next", "queue", "like", "addToPlaylist", "album", "artist", "similar", "dislike", "remove"]
@@ -546,23 +581,12 @@ export async function menuAction({ id, track }) {
     p.license = full.license;
     p.updated = full.updated;
   }
+  // 补全喜欢数 / 评论数（来自评论后端的 /api/data）
+  const stats = await fetchSocialStats();
+  const stat = stats.get(p.id) || {};
+  p.likes = stat.likes || 0;
+  p.commentCount = stat.comments || 0;
 
-    if (id.startsWith("rate")) {
-    const score = Number(id.slice(4));
-    try {
-      const r = await fetch(`${COMMENTS_API}/api/rate`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ pluginId: p.id, score }),
-        signal: AbortSignal.timeout(TIMEOUT)
-      });
-      const j = await r.json();
-      if (!r.ok) return { toast: `评分失败：${j.error || r.status}` };
-      return { toast: `已评 ${score} 星（平均 ${j.avg}，${j.count} 人评分）` };
-    } catch (e) {
-      return { toast: `评分失败：${e.message || "网络错误"}` };
-    }
-  }
   if (id === "comments") {
     try {
       const all = await fetchComments(p.id);
