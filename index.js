@@ -359,14 +359,13 @@ function toPluginPlaylist(p) {
 }
 
 // 作者 → 艺人卡片（艺人形式），点开查看该作者的全部插件
-function toArtistCard(author, plugins) {
+function toArtistCard(author) {
   return {
     id: author,
     name: author,
-    imageUrl:
-      (plugins.find((x) => x.logo || x.avatar) || {}).logo ||
-      (plugins[0] || {}).avatar ||
-      ""
+    // GitHub 作者头像：github.com/<user>.png 会 302 到 avatars.githubusercontent.com，
+    // 两个主机都在插件网络白名单里，沙箱可正常加载。
+    imageUrl: `https://github.com/${encodeURIComponent(author)}.png`
   };
 }
 
